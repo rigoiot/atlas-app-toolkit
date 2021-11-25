@@ -71,6 +71,7 @@ message Filtering {
         NullCondition null_condition = 4;
         StringArrayCondition string_array_condition = 5;
         NumberArrayCondition number_array_condition = 6;
+        ArrayCondition array_condition = 7;
     }
 }
 
@@ -86,6 +87,7 @@ message LogicalOperator {
         NullCondition left_null_condition = 4;
         StringArrayCondition left_string_array_condition = 11;
         NumberArrayCondition left_number_array_condition = 12;
+        ArrayCondition left_array_condition = 15;
     }
     oneof right {
         LogicalOperator right_operator = 5;
@@ -94,6 +96,7 @@ message LogicalOperator {
         NullCondition right_null_condition = 8;
         StringArrayCondition right_string_array_condition = 13;
         NumberArrayCondition right_number_array_condition = 14;
+        ArrayCondition right_array_condition = 16;
     }
     enum Type {
         AND = 0;
@@ -164,6 +167,14 @@ message StringArrayCondition {
     bool is_negative = 4;
 }
 
+message ArrayCondition {
+    repeated string field_path = 1;
+    repeated string values = 2;
+    enum Type {
+        ARRAY = 0;
+    }
+    Type type = 3;
+}
 
 // NumberArrayCondition represents a condition with string arrays, e.g. field in [1, 5, 7]
 // field_path is a reference to a value of a resource.
