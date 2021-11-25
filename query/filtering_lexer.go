@@ -167,6 +167,15 @@ func (t NmatchToken) String() string {
 	return "!~"
 }
 
+// ArrayFuncToken represents sql func.
+type ArrayFuncToken struct {
+	TokenBase
+}
+
+func (t ArrayFuncToken) String() string {
+	return "@> array"
+}
+
 // GtToken represents greater than operator.
 type GtToken struct {
 	TokenBase
@@ -454,6 +463,31 @@ func (lexer *filteringLexer) NextToken() (Token, error) {
 		case lexer.curChar == '~':
 			lexer.advance()
 			return MatchToken{}, nil
+		case lexer.curChar == '@':
+			lexer.advance()
+			if lexer.curChar == '>' {
+				lexer.advance()
+				if unicode.IsSpace(lexer.curChar) {
+					lexer.advance()
+				}
+				if lexer.curChar == 'a' {
+					lexer.advance()
+					if lexer.curChar == 'r' {
+						lexer.advance()
+						if lexer.curChar == 'r' {
+							lexer.advance()
+							if lexer.curChar == 'a' {
+								lexer.advance()
+								if lexer.curChar == 'y' {
+									lexer.advance()
+									return ArrayFuncToken{}, nil
+								}
+							}
+						}
+					}
+				}
+			}
+			return nil, &UnexpectedSymbolError{lexer.curChar, lexer.pos}
 		case lexer.curChar == '=':
 			lexer.advance()
 			if lexer.curChar == '=' {

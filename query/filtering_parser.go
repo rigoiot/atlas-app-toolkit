@@ -83,6 +83,8 @@ func (p *filteringParser) negateNode(node FilteringExpression) {
 		v.IsNegative = !v.IsNegative
 	case *NumberArrayCondition:
 		v.IsNegative = !v.IsNegative
+	case *ArrayCondition:
+		v.IsNegative = !v.IsNegative
 	}
 }
 
@@ -290,6 +292,24 @@ func (p *filteringParser) condition() (FilteringExpression, error) {
 				Value:      token.Value,
 				Type:       StringCondition_MATCH,
 				IsNegative: false,
+			}, nil
+		default:
+			return nil, &UnexpectedTokenError{p.curToken}
+		}
+	case ArrayFuncToken:
+		if err := p.eatToken(); err != nil {
+			return nil, err
+		}
+		switch token := p.curToken.(type) {
+		case StringArrayToken:
+			if err := p.eatToken(); err != nil {
+				return nil, err
+			}
+
+			return &ArrayCondition{
+				FieldPath: strings.Split(field.Value, "."),
+				Values:    token.Values,
+				Type:      ArrayCondition_ARRAY,
 			}, nil
 		default:
 			return nil, &UnexpectedTokenError{p.curToken}

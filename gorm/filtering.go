@@ -42,6 +42,8 @@ func FilteringToGorm(ctx context.Context, m *query.Filtering, obj interface{}, p
 		return NumberArrayConditionToGorm(ctx, r.NumberArrayCondition, obj, pb)
 	case *query.Filtering_StringArrayCondition:
 		return StringArrayConditionToGorm(ctx, r.StringArrayCondition, obj, pb)
+	case *query.Filtering_ArrayCondition:
+		return ArrayConditionToGorm(ctx, r.ArrayCondition, obj, pb)
 	default:
 		return "", nil, nil, fmt.Errorf("%T type is not supported in Filtering", r)
 	}
@@ -66,6 +68,8 @@ func LogicalOperatorToGorm(ctx context.Context, lop *query.LogicalOperator, obj 
 		lres, largs, lAssocToJoin, err = NumberArrayConditionToGorm(ctx, l.LeftNumberArrayCondition, obj, pb)
 	case *query.LogicalOperator_LeftStringArrayCondition:
 		lres, largs, lAssocToJoin, err = StringArrayConditionToGorm(ctx, l.LeftStringArrayCondition, obj, pb)
+	case *query.LogicalOperator_LeftArrayCondition:
+		lres, largs, lAssocToJoin, err = ArrayConditionToGorm(ctx, l.LeftArrayCondition, obj, pb)
 	default:
 		return "", nil, nil, fmt.Errorf("%T type is not supported in Filtering", l)
 	}
@@ -89,6 +93,8 @@ func LogicalOperatorToGorm(ctx context.Context, lop *query.LogicalOperator, obj 
 		rres, rargs, rAssocToJoin, err = NumberArrayConditionToGorm(ctx, r.RightNumberArrayCondition, obj, pb)
 	case *query.LogicalOperator_RightStringArrayCondition:
 		rres, rargs, rAssocToJoin, err = StringArrayConditionToGorm(ctx, r.RightStringArrayCondition, obj, pb)
+	case *query.LogicalOperator_RightArrayCondition:
+		rres, rargs, rAssocToJoin, err = ArrayConditionToGorm(ctx, r.RightArrayCondition, obj, pb)
 	default:
 		return "", nil, nil, fmt.Errorf("%T type is not supported in Filtering", r)
 	}
@@ -324,4 +330,33 @@ func StringArrayConditionToGorm(ctx context.Context, c *query.StringArrayConditi
 	}
 
 	return fmt.Sprintf("(%s %s %s (%s))", dbName, neg, o, strings.TrimSuffix(placeholder, ", ")), values, assocToJoin, nil
+}
+
+func ArrayConditionToGorm(ctx context.Context, c *query.ArrayCondition, obj interface{}, pb proto.Message) (string, []interface{}, map[string]struct{}, error) {
+	var assocToJoin map[string]struct{}
+	dbName, assoc, err := HandleFieldPath(ctx, c.FieldPath, obj)
+	if err != nil {
+		return "", nil, nil, err
+	}
+
+	if assoc != "" {
+		assocToJoin = make(map[string]struct{})
+		assocToJoin[assoc] = struct{}{}
+	}
+	o := "@> ARRAY"
+	var neg string
+
+	values := make([]interface{}, 0, len(c.Values))
+	placeholder := ""
+	for _, str := range c.Values {
+		placeholder += "?, "
+		if val, err := processStringCondition(ctx, c.FieldPath, str, pb); err == nil {
+			values = append(values, val)
+			continue
+		}
+
+		values = append(values, str)
+	}
+
+	return fmt.Sprintf("(%s %s %s[%s])", dbName, neg, o, strings.TrimSuffix(placeholder, ", ")), values, assocToJoin, nil
 }

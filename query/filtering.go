@@ -190,6 +190,21 @@ func (c *StringArrayCondition) Filter(obj interface{}) (bool, error) {
 	}
 }
 
+func (c *ArrayCondition) Filter(obj interface{}) (bool, error) {
+	fv := fieldByFieldPath(obj, c.FieldPath)
+	fv = dereferenceValue(fv)
+	if fv.Kind() != reflect.String {
+		return false, &TypeMismatchError{"string", c.FieldPath}
+	}
+	s := fv.String()
+	switch c.Type {
+	case ArrayCondition_ARRAY:
+		return negateIfNeeded(stringInSlice(s, c.Values), c.IsNegative), nil
+	default:
+		return false, &UnsupportedOperatorError{"[]string", c.Type.String()}
+	}
+}
+
 func stringInSlice(s string, slice []string) bool {
 	for _, val := range slice {
 		if val == s {
