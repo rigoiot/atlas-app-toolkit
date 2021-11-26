@@ -417,6 +417,8 @@ func (m *LogicalOperator) SetLeft(l interface{}) error {
 		m.Left = &LogicalOperator_LeftStringArrayCondition{x}
 	case *NumberArrayCondition:
 		m.Left = &LogicalOperator_LeftNumberArrayCondition{x}
+	case *ArrayCondition:
+		m.Left = &LogicalOperator_LeftArrayCondition{x}
 	case nil:
 		m.Left = nil
 	default:
@@ -440,6 +442,8 @@ func (m *LogicalOperator) SetRight(r interface{}) error {
 		m.Right = &LogicalOperator_RightStringArrayCondition{x}
 	case *NumberArrayCondition:
 		m.Right = &LogicalOperator_RightNumberArrayCondition{x}
+	case *ArrayCondition:
+		m.Right = &LogicalOperator_RightArrayCondition{x}
 	case nil:
 		m.Right = nil
 	default:
