@@ -392,6 +392,8 @@ func (m *Filtering) SetRoot(r interface{}) error {
 		m.Root = &Filtering_StringArrayCondition{x}
 	case *NumberArrayCondition:
 		m.Root = &Filtering_NumberArrayCondition{x}
+	case *ArrayCondition:
+		m.Root = &Filtering_ArrayCondition{x}
 	case nil:
 		m.Root = nil
 	default:
