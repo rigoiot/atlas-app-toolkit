@@ -85,6 +85,8 @@ func (p *filteringParser) negateNode(node FilteringExpression) {
 		v.IsNegative = !v.IsNegative
 	case *ArrayCondition:
 		v.IsNegative = !v.IsNegative
+	case *JsonbCondition:
+		v.IsNegative = !v.IsNegative
 	}
 }
 
@@ -310,6 +312,27 @@ func (p *filteringParser) condition() (FilteringExpression, error) {
 				FieldPath: strings.Split(field.Value, "."),
 				Values:    token.Values,
 				Type:      ArrayCondition_ARRAY,
+			}, nil
+		default:
+			return nil, &UnexpectedTokenError{p.curToken}
+		}
+	case JsonbExportToken:
+		jt, ok := p.curToken.(JsonbExportToken)
+		if !ok {
+			return nil, &UnexpectedTokenError{p.curToken}
+		}
+		if err := p.eatToken(); err != nil {
+			return nil, err
+		}
+		switch token := p.curToken.(type) {
+		case StringArrayToken:
+			if err := p.eatToken(); err != nil {
+				return nil, err
+			}
+			return &JsonbCondition{
+				FieldPath: []string{field.Value + jt.Value},
+				Values:    token.Values,
+				Type:      JsonbCondition_EXPORT,
 			}, nil
 		default:
 			return nil, &UnexpectedTokenError{p.curToken}

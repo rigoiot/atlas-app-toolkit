@@ -46,7 +46,7 @@ func (x SortCriteria_Order) String() string {
 	return proto.EnumName(SortCriteria_Order_name, int32(x))
 }
 func (SortCriteria_Order) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{0, 0}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{0, 0}
 }
 
 type LogicalOperator_Type int32
@@ -69,7 +69,7 @@ func (x LogicalOperator_Type) String() string {
 	return proto.EnumName(LogicalOperator_Type_name, int32(x))
 }
 func (LogicalOperator_Type) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{5, 0}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{5, 0}
 }
 
 type StringCondition_Type int32
@@ -107,7 +107,7 @@ func (x StringCondition_Type) String() string {
 	return proto.EnumName(StringCondition_Type_name, int32(x))
 }
 func (StringCondition_Type) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{6, 0}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{6, 0}
 }
 
 type NumberCondition_Type int32
@@ -139,7 +139,7 @@ func (x NumberCondition_Type) String() string {
 	return proto.EnumName(NumberCondition_Type_name, int32(x))
 }
 func (NumberCondition_Type) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{7, 0}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{7, 0}
 }
 
 type StringArrayCondition_Type int32
@@ -159,7 +159,7 @@ func (x StringArrayCondition_Type) String() string {
 	return proto.EnumName(StringArrayCondition_Type_name, int32(x))
 }
 func (StringArrayCondition_Type) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{9, 0}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{9, 0}
 }
 
 type ArrayCondition_Type int32
@@ -179,7 +179,27 @@ func (x ArrayCondition_Type) String() string {
 	return proto.EnumName(ArrayCondition_Type_name, int32(x))
 }
 func (ArrayCondition_Type) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{10, 0}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{10, 0}
+}
+
+type JsonbCondition_Type int32
+
+const (
+	JsonbCondition_EXPORT JsonbCondition_Type = 0
+)
+
+var JsonbCondition_Type_name = map[int32]string{
+	0: "EXPORT",
+}
+var JsonbCondition_Type_value = map[string]int32{
+	"EXPORT": 0,
+}
+
+func (x JsonbCondition_Type) String() string {
+	return proto.EnumName(JsonbCondition_Type_name, int32(x))
+}
+func (JsonbCondition_Type) EnumDescriptor() ([]byte, []int) {
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{11, 0}
 }
 
 type NumberArrayCondition_Type int32
@@ -199,7 +219,7 @@ func (x NumberArrayCondition_Type) String() string {
 	return proto.EnumName(NumberArrayCondition_Type_name, int32(x))
 }
 func (NumberArrayCondition_Type) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{11, 0}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{12, 0}
 }
 
 // SortCriteria represents sort criteria
@@ -216,7 +236,7 @@ func (m *SortCriteria) Reset()         { *m = SortCriteria{} }
 func (m *SortCriteria) String() string { return proto.CompactTextString(m) }
 func (*SortCriteria) ProtoMessage()    {}
 func (*SortCriteria) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{0}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{0}
 }
 func (m *SortCriteria) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -271,7 +291,7 @@ func (m *Sorting) Reset()         { *m = Sorting{} }
 func (m *Sorting) String() string { return proto.CompactTextString(m) }
 func (*Sorting) ProtoMessage()    {}
 func (*Sorting) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{1}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{1}
 }
 func (m *Sorting) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -321,7 +341,7 @@ func (m *FieldSelection) Reset()         { *m = FieldSelection{} }
 func (m *FieldSelection) String() string { return proto.CompactTextString(m) }
 func (*FieldSelection) ProtoMessage()    {}
 func (*FieldSelection) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{2}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{2}
 }
 func (m *FieldSelection) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -372,7 +392,7 @@ func (m *Field) Reset()         { *m = Field{} }
 func (m *Field) String() string { return proto.CompactTextString(m) }
 func (*Field) ProtoMessage()    {}
 func (*Field) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{3}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{3}
 }
 func (m *Field) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -426,6 +446,7 @@ type Filtering struct {
 	//	*Filtering_StringArrayCondition
 	//	*Filtering_NumberArrayCondition
 	//	*Filtering_ArrayCondition
+	//	*Filtering_JsonbCondition
 	Root                 isFiltering_Root `protobuf_oneof:"root"`
 	XXX_NoUnkeyedLiteral struct{}         `json:"-"`
 	XXX_unrecognized     []byte           `json:"-"`
@@ -436,7 +457,7 @@ func (m *Filtering) Reset()         { *m = Filtering{} }
 func (m *Filtering) String() string { return proto.CompactTextString(m) }
 func (*Filtering) ProtoMessage()    {}
 func (*Filtering) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{4}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{4}
 }
 func (m *Filtering) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -492,6 +513,9 @@ type Filtering_NumberArrayCondition struct {
 type Filtering_ArrayCondition struct {
 	ArrayCondition *ArrayCondition `protobuf:"bytes,7,opt,name=array_condition,json=arrayCondition,proto3,oneof"`
 }
+type Filtering_JsonbCondition struct {
+	JsonbCondition *JsonbCondition `protobuf:"bytes,8,opt,name=jsonb_condition,json=jsonbCondition,proto3,oneof"`
+}
 
 func (*Filtering_Operator) isFiltering_Root()             {}
 func (*Filtering_StringCondition) isFiltering_Root()      {}
@@ -500,6 +524,7 @@ func (*Filtering_NullCondition) isFiltering_Root()        {}
 func (*Filtering_StringArrayCondition) isFiltering_Root() {}
 func (*Filtering_NumberArrayCondition) isFiltering_Root() {}
 func (*Filtering_ArrayCondition) isFiltering_Root()       {}
+func (*Filtering_JsonbCondition) isFiltering_Root()       {}
 
 func (m *Filtering) GetRoot() isFiltering_Root {
 	if m != nil {
@@ -557,6 +582,13 @@ func (m *Filtering) GetArrayCondition() *ArrayCondition {
 	return nil
 }
 
+func (m *Filtering) GetJsonbCondition() *JsonbCondition {
+	if x, ok := m.GetRoot().(*Filtering_JsonbCondition); ok {
+		return x.JsonbCondition
+	}
+	return nil
+}
+
 // XXX_OneofFuncs is for the internal use of the proto package.
 func (*Filtering) XXX_OneofFuncs() (func(msg proto.Message, b *proto.Buffer) error, func(msg proto.Message, tag, wire int, b *proto.Buffer) (bool, error), func(msg proto.Message) (n int), []interface{}) {
 	return _Filtering_OneofMarshaler, _Filtering_OneofUnmarshaler, _Filtering_OneofSizer, []interface{}{
@@ -567,6 +599,7 @@ func (*Filtering) XXX_OneofFuncs() (func(msg proto.Message, b *proto.Buffer) err
 		(*Filtering_StringArrayCondition)(nil),
 		(*Filtering_NumberArrayCondition)(nil),
 		(*Filtering_ArrayCondition)(nil),
+		(*Filtering_JsonbCondition)(nil),
 	}
 }
 
@@ -607,6 +640,11 @@ func _Filtering_OneofMarshaler(msg proto.Message, b *proto.Buffer) error {
 	case *Filtering_ArrayCondition:
 		_ = b.EncodeVarint(7<<3 | proto.WireBytes)
 		if err := b.EncodeMessage(x.ArrayCondition); err != nil {
+			return err
+		}
+	case *Filtering_JsonbCondition:
+		_ = b.EncodeVarint(8<<3 | proto.WireBytes)
+		if err := b.EncodeMessage(x.JsonbCondition); err != nil {
 			return err
 		}
 	case nil:
@@ -675,6 +713,14 @@ func _Filtering_OneofUnmarshaler(msg proto.Message, tag, wire int, b *proto.Buff
 		err := b.DecodeMessage(msg)
 		m.Root = &Filtering_ArrayCondition{msg}
 		return true, err
+	case 8: // root.jsonb_condition
+		if wire != proto.WireBytes {
+			return true, proto.ErrInternalBadWireType
+		}
+		msg := new(JsonbCondition)
+		err := b.DecodeMessage(msg)
+		m.Root = &Filtering_JsonbCondition{msg}
+		return true, err
 	default:
 		return false, nil
 	}
@@ -719,6 +765,11 @@ func _Filtering_OneofSizer(msg proto.Message) (n int) {
 		n += 1 // tag and wire
 		n += proto.SizeVarint(uint64(s))
 		n += s
+	case *Filtering_JsonbCondition:
+		s := proto.Size(x.JsonbCondition)
+		n += 1 // tag and wire
+		n += proto.SizeVarint(uint64(s))
+		n += s
 	case nil:
 	default:
 		panic(fmt.Sprintf("proto: unexpected type %T in oneof", x))
@@ -739,6 +790,7 @@ type LogicalOperator struct {
 	//	*LogicalOperator_LeftStringArrayCondition
 	//	*LogicalOperator_LeftNumberArrayCondition
 	//	*LogicalOperator_LeftArrayCondition
+	//	*LogicalOperator_LeftJsonbCondition
 	Left isLogicalOperator_Left `protobuf_oneof:"left"`
 	// Types that are valid to be assigned to Right:
 	//	*LogicalOperator_RightOperator
@@ -748,6 +800,7 @@ type LogicalOperator struct {
 	//	*LogicalOperator_RightStringArrayCondition
 	//	*LogicalOperator_RightNumberArrayCondition
 	//	*LogicalOperator_RightArrayCondition
+	//	*LogicalOperator_RightJsonbCondition
 	Right                isLogicalOperator_Right `protobuf_oneof:"right"`
 	Type                 LogicalOperator_Type    `protobuf:"varint,9,opt,name=type,proto3,enum=infoblox.api.LogicalOperator_Type" json:"type,omitempty"`
 	IsNegative           bool                    `protobuf:"varint,10,opt,name=is_negative,json=isNegative,proto3" json:"is_negative,omitempty"`
@@ -760,7 +813,7 @@ func (m *LogicalOperator) Reset()         { *m = LogicalOperator{} }
 func (m *LogicalOperator) String() string { return proto.CompactTextString(m) }
 func (*LogicalOperator) ProtoMessage()    {}
 func (*LogicalOperator) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{5}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{5}
 }
 func (m *LogicalOperator) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -821,6 +874,9 @@ type LogicalOperator_LeftNumberArrayCondition struct {
 type LogicalOperator_LeftArrayCondition struct {
 	LeftArrayCondition *ArrayCondition `protobuf:"bytes,15,opt,name=left_array_condition,json=leftArrayCondition,proto3,oneof"`
 }
+type LogicalOperator_LeftJsonbCondition struct {
+	LeftJsonbCondition *JsonbCondition `protobuf:"bytes,17,opt,name=left_jsonb_condition,json=leftJsonbCondition,proto3,oneof"`
+}
 type LogicalOperator_RightOperator struct {
 	RightOperator *LogicalOperator `protobuf:"bytes,5,opt,name=right_operator,json=rightOperator,proto3,oneof"`
 }
@@ -842,6 +898,9 @@ type LogicalOperator_RightNumberArrayCondition struct {
 type LogicalOperator_RightArrayCondition struct {
 	RightArrayCondition *ArrayCondition `protobuf:"bytes,16,opt,name=right_array_condition,json=rightArrayCondition,proto3,oneof"`
 }
+type LogicalOperator_RightJsonbCondition struct {
+	RightJsonbCondition *JsonbCondition `protobuf:"bytes,18,opt,name=right_jsonb_condition,json=rightJsonbCondition,proto3,oneof"`
+}
 
 func (*LogicalOperator_LeftOperator) isLogicalOperator_Left()               {}
 func (*LogicalOperator_LeftStringCondition) isLogicalOperator_Left()        {}
@@ -850,6 +909,7 @@ func (*LogicalOperator_LeftNullCondition) isLogicalOperator_Left()          {}
 func (*LogicalOperator_LeftStringArrayCondition) isLogicalOperator_Left()   {}
 func (*LogicalOperator_LeftNumberArrayCondition) isLogicalOperator_Left()   {}
 func (*LogicalOperator_LeftArrayCondition) isLogicalOperator_Left()         {}
+func (*LogicalOperator_LeftJsonbCondition) isLogicalOperator_Left()         {}
 func (*LogicalOperator_RightOperator) isLogicalOperator_Right()             {}
 func (*LogicalOperator_RightStringCondition) isLogicalOperator_Right()      {}
 func (*LogicalOperator_RightNumberCondition) isLogicalOperator_Right()      {}
@@ -857,6 +917,7 @@ func (*LogicalOperator_RightNullCondition) isLogicalOperator_Right()        {}
 func (*LogicalOperator_RightStringArrayCondition) isLogicalOperator_Right() {}
 func (*LogicalOperator_RightNumberArrayCondition) isLogicalOperator_Right() {}
 func (*LogicalOperator_RightArrayCondition) isLogicalOperator_Right()       {}
+func (*LogicalOperator_RightJsonbCondition) isLogicalOperator_Right()       {}
 
 func (m *LogicalOperator) GetLeft() isLogicalOperator_Left {
 	if m != nil {
@@ -920,6 +981,13 @@ func (m *LogicalOperator) GetLeftArrayCondition() *ArrayCondition {
 	return nil
 }
 
+func (m *LogicalOperator) GetLeftJsonbCondition() *JsonbCondition {
+	if x, ok := m.GetLeft().(*LogicalOperator_LeftJsonbCondition); ok {
+		return x.LeftJsonbCondition
+	}
+	return nil
+}
+
 func (m *LogicalOperator) GetRightOperator() *LogicalOperator {
 	if x, ok := m.GetRight().(*LogicalOperator_RightOperator); ok {
 		return x.RightOperator
@@ -969,6 +1037,13 @@ func (m *LogicalOperator) GetRightArrayCondition() *ArrayCondition {
 	return nil
 }
 
+func (m *LogicalOperator) GetRightJsonbCondition() *JsonbCondition {
+	if x, ok := m.GetRight().(*LogicalOperator_RightJsonbCondition); ok {
+		return x.RightJsonbCondition
+	}
+	return nil
+}
+
 func (m *LogicalOperator) GetType() LogicalOperator_Type {
 	if m != nil {
 		return m.Type
@@ -993,6 +1068,7 @@ func (*LogicalOperator) XXX_OneofFuncs() (func(msg proto.Message, b *proto.Buffe
 		(*LogicalOperator_LeftStringArrayCondition)(nil),
 		(*LogicalOperator_LeftNumberArrayCondition)(nil),
 		(*LogicalOperator_LeftArrayCondition)(nil),
+		(*LogicalOperator_LeftJsonbCondition)(nil),
 		(*LogicalOperator_RightOperator)(nil),
 		(*LogicalOperator_RightStringCondition)(nil),
 		(*LogicalOperator_RightNumberCondition)(nil),
@@ -1000,6 +1076,7 @@ func (*LogicalOperator) XXX_OneofFuncs() (func(msg proto.Message, b *proto.Buffe
 		(*LogicalOperator_RightStringArrayCondition)(nil),
 		(*LogicalOperator_RightNumberArrayCondition)(nil),
 		(*LogicalOperator_RightArrayCondition)(nil),
+		(*LogicalOperator_RightJsonbCondition)(nil),
 	}
 }
 
@@ -1042,6 +1119,11 @@ func _LogicalOperator_OneofMarshaler(msg proto.Message, b *proto.Buffer) error {
 		if err := b.EncodeMessage(x.LeftArrayCondition); err != nil {
 			return err
 		}
+	case *LogicalOperator_LeftJsonbCondition:
+		_ = b.EncodeVarint(17<<3 | proto.WireBytes)
+		if err := b.EncodeMessage(x.LeftJsonbCondition); err != nil {
+			return err
+		}
 	case nil:
 	default:
 		return fmt.Errorf("LogicalOperator.Left has unexpected type %T", x)
@@ -1081,6 +1163,11 @@ func _LogicalOperator_OneofMarshaler(msg proto.Message, b *proto.Buffer) error {
 	case *LogicalOperator_RightArrayCondition:
 		_ = b.EncodeVarint(16<<3 | proto.WireBytes)
 		if err := b.EncodeMessage(x.RightArrayCondition); err != nil {
+			return err
+		}
+	case *LogicalOperator_RightJsonbCondition:
+		_ = b.EncodeVarint(18<<3 | proto.WireBytes)
+		if err := b.EncodeMessage(x.RightJsonbCondition); err != nil {
 			return err
 		}
 	case nil:
@@ -1149,6 +1236,14 @@ func _LogicalOperator_OneofUnmarshaler(msg proto.Message, tag, wire int, b *prot
 		err := b.DecodeMessage(msg)
 		m.Left = &LogicalOperator_LeftArrayCondition{msg}
 		return true, err
+	case 17: // left.left_jsonb_condition
+		if wire != proto.WireBytes {
+			return true, proto.ErrInternalBadWireType
+		}
+		msg := new(JsonbCondition)
+		err := b.DecodeMessage(msg)
+		m.Left = &LogicalOperator_LeftJsonbCondition{msg}
+		return true, err
 	case 5: // right.right_operator
 		if wire != proto.WireBytes {
 			return true, proto.ErrInternalBadWireType
@@ -1205,6 +1300,14 @@ func _LogicalOperator_OneofUnmarshaler(msg proto.Message, tag, wire int, b *prot
 		err := b.DecodeMessage(msg)
 		m.Right = &LogicalOperator_RightArrayCondition{msg}
 		return true, err
+	case 18: // right.right_jsonb_condition
+		if wire != proto.WireBytes {
+			return true, proto.ErrInternalBadWireType
+		}
+		msg := new(JsonbCondition)
+		err := b.DecodeMessage(msg)
+		m.Right = &LogicalOperator_RightJsonbCondition{msg}
+		return true, err
 	default:
 		return false, nil
 	}
@@ -1249,6 +1352,11 @@ func _LogicalOperator_OneofSizer(msg proto.Message) (n int) {
 		n += 1 // tag and wire
 		n += proto.SizeVarint(uint64(s))
 		n += s
+	case *LogicalOperator_LeftJsonbCondition:
+		s := proto.Size(x.LeftJsonbCondition)
+		n += 2 // tag and wire
+		n += proto.SizeVarint(uint64(s))
+		n += s
 	case nil:
 	default:
 		panic(fmt.Sprintf("proto: unexpected type %T in oneof", x))
@@ -1290,6 +1398,11 @@ func _LogicalOperator_OneofSizer(msg proto.Message) (n int) {
 		n += 2 // tag and wire
 		n += proto.SizeVarint(uint64(s))
 		n += s
+	case *LogicalOperator_RightJsonbCondition:
+		s := proto.Size(x.RightJsonbCondition)
+		n += 2 // tag and wire
+		n += proto.SizeVarint(uint64(s))
+		n += s
 	case nil:
 	default:
 		panic(fmt.Sprintf("proto: unexpected type %T in oneof", x))
@@ -1316,7 +1429,7 @@ func (m *StringCondition) Reset()         { *m = StringCondition{} }
 func (m *StringCondition) String() string { return proto.CompactTextString(m) }
 func (*StringCondition) ProtoMessage()    {}
 func (*StringCondition) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{6}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{6}
 }
 func (m *StringCondition) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1392,7 +1505,7 @@ func (m *NumberCondition) Reset()         { *m = NumberCondition{} }
 func (m *NumberCondition) String() string { return proto.CompactTextString(m) }
 func (*NumberCondition) ProtoMessage()    {}
 func (*NumberCondition) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{7}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{7}
 }
 func (m *NumberCondition) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1464,7 +1577,7 @@ func (m *NullCondition) Reset()         { *m = NullCondition{} }
 func (m *NullCondition) String() string { return proto.CompactTextString(m) }
 func (*NullCondition) ProtoMessage()    {}
 func (*NullCondition) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{8}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{8}
 }
 func (m *NullCondition) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1524,7 +1637,7 @@ func (m *StringArrayCondition) Reset()         { *m = StringArrayCondition{} }
 func (m *StringArrayCondition) String() string { return proto.CompactTextString(m) }
 func (*StringArrayCondition) ProtoMessage()    {}
 func (*StringArrayCondition) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{9}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{9}
 }
 func (m *StringArrayCondition) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1595,7 +1708,7 @@ func (m *ArrayCondition) Reset()         { *m = ArrayCondition{} }
 func (m *ArrayCondition) String() string { return proto.CompactTextString(m) }
 func (*ArrayCondition) ProtoMessage()    {}
 func (*ArrayCondition) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{10}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{10}
 }
 func (m *ArrayCondition) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1652,6 +1765,77 @@ func (m *ArrayCondition) GetIsNegative() bool {
 	return false
 }
 
+type JsonbCondition struct {
+	FieldPath            []string            `protobuf:"bytes,1,rep,name=field_path,json=fieldPath,proto3" json:"field_path,omitempty"`
+	Values               []string            `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Type                 JsonbCondition_Type `protobuf:"varint,3,opt,name=type,proto3,enum=infoblox.api.JsonbCondition_Type" json:"type,omitempty"`
+	IsNegative           bool                `protobuf:"varint,4,opt,name=is_negative,json=isNegative,proto3" json:"is_negative,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}            `json:"-"`
+	XXX_unrecognized     []byte              `json:"-"`
+	XXX_sizecache        int32               `json:"-"`
+}
+
+func (m *JsonbCondition) Reset()         { *m = JsonbCondition{} }
+func (m *JsonbCondition) String() string { return proto.CompactTextString(m) }
+func (*JsonbCondition) ProtoMessage()    {}
+func (*JsonbCondition) Descriptor() ([]byte, []int) {
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{11}
+}
+func (m *JsonbCondition) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *JsonbCondition) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_JsonbCondition.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalTo(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (dst *JsonbCondition) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_JsonbCondition.Merge(dst, src)
+}
+func (m *JsonbCondition) XXX_Size() int {
+	return m.Size()
+}
+func (m *JsonbCondition) XXX_DiscardUnknown() {
+	xxx_messageInfo_JsonbCondition.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_JsonbCondition proto.InternalMessageInfo
+
+func (m *JsonbCondition) GetFieldPath() []string {
+	if m != nil {
+		return m.FieldPath
+	}
+	return nil
+}
+
+func (m *JsonbCondition) GetValues() []string {
+	if m != nil {
+		return m.Values
+	}
+	return nil
+}
+
+func (m *JsonbCondition) GetType() JsonbCondition_Type {
+	if m != nil {
+		return m.Type
+	}
+	return JsonbCondition_EXPORT
+}
+
+func (m *JsonbCondition) GetIsNegative() bool {
+	if m != nil {
+		return m.IsNegative
+	}
+	return false
+}
+
 // NumberArrayCondition represents a condition with string arrays, e.g. field in [1, 5, 7]
 // field_path is a reference to a value of a resource.
 // is_negative is set to true if the condition is negated
@@ -1669,7 +1853,7 @@ func (m *NumberArrayCondition) Reset()         { *m = NumberArrayCondition{} }
 func (m *NumberArrayCondition) String() string { return proto.CompactTextString(m) }
 func (*NumberArrayCondition) ProtoMessage()    {}
 func (*NumberArrayCondition) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{11}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{12}
 }
 func (m *NumberArrayCondition) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1752,7 +1936,7 @@ func (m *Pagination) Reset()         { *m = Pagination{} }
 func (m *Pagination) String() string { return proto.CompactTextString(m) }
 func (*Pagination) ProtoMessage()    {}
 func (*Pagination) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{12}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{13}
 }
 func (m *Pagination) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1827,7 +2011,7 @@ func (m *PageInfo) Reset()         { *m = PageInfo{} }
 func (m *PageInfo) String() string { return proto.CompactTextString(m) }
 func (*PageInfo) ProtoMessage()    {}
 func (*PageInfo) Descriptor() ([]byte, []int) {
-	return fileDescriptor_collection_operators_d79f2769170eed92, []int{13}
+	return fileDescriptor_collection_operators_a0e0106fa1d22079, []int{14}
 }
 func (m *PageInfo) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1891,6 +2075,7 @@ func init() {
 	proto.RegisterType((*NullCondition)(nil), "infoblox.api.NullCondition")
 	proto.RegisterType((*StringArrayCondition)(nil), "infoblox.api.StringArrayCondition")
 	proto.RegisterType((*ArrayCondition)(nil), "infoblox.api.ArrayCondition")
+	proto.RegisterType((*JsonbCondition)(nil), "infoblox.api.JsonbCondition")
 	proto.RegisterType((*NumberArrayCondition)(nil), "infoblox.api.NumberArrayCondition")
 	proto.RegisterType((*Pagination)(nil), "infoblox.api.Pagination")
 	proto.RegisterType((*PageInfo)(nil), "infoblox.api.PageInfo")
@@ -1900,6 +2085,7 @@ func init() {
 	proto.RegisterEnum("infoblox.api.NumberCondition_Type", NumberCondition_Type_name, NumberCondition_Type_value)
 	proto.RegisterEnum("infoblox.api.StringArrayCondition_Type", StringArrayCondition_Type_name, StringArrayCondition_Type_value)
 	proto.RegisterEnum("infoblox.api.ArrayCondition_Type", ArrayCondition_Type_name, ArrayCondition_Type_value)
+	proto.RegisterEnum("infoblox.api.JsonbCondition_Type", JsonbCondition_Type_name, JsonbCondition_Type_value)
 	proto.RegisterEnum("infoblox.api.NumberArrayCondition_Type", NumberArrayCondition_Type_name, NumberArrayCondition_Type_value)
 }
 func (m *SortCriteria) Marshal() (dAtA []byte, err error) {
@@ -2197,6 +2383,20 @@ func (m *Filtering_ArrayCondition) MarshalTo(dAtA []byte) (int, error) {
 	}
 	return i, nil
 }
+func (m *Filtering_JsonbCondition) MarshalTo(dAtA []byte) (int, error) {
+	i := 0
+	if m.JsonbCondition != nil {
+		dAtA[i] = 0x42
+		i++
+		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.JsonbCondition.Size()))
+		n11, err := m.JsonbCondition.MarshalTo(dAtA[i:])
+		if err != nil {
+			return 0, err
+		}
+		i += n11
+	}
+	return i, nil
+}
 func (m *LogicalOperator) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
@@ -2213,18 +2413,18 @@ func (m *LogicalOperator) MarshalTo(dAtA []byte) (int, error) {
 	var l int
 	_ = l
 	if m.Left != nil {
-		nn11, err := m.Left.MarshalTo(dAtA[i:])
-		if err != nil {
-			return 0, err
-		}
-		i += nn11
-	}
-	if m.Right != nil {
-		nn12, err := m.Right.MarshalTo(dAtA[i:])
+		nn12, err := m.Left.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
 		i += nn12
+	}
+	if m.Right != nil {
+		nn13, err := m.Right.MarshalTo(dAtA[i:])
+		if err != nil {
+			return 0, err
+		}
+		i += nn13
 	}
 	if m.Type != 0 {
 		dAtA[i] = 0x48
@@ -2253,11 +2453,11 @@ func (m *LogicalOperator_LeftOperator) MarshalTo(dAtA []byte) (int, error) {
 		dAtA[i] = 0xa
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.LeftOperator.Size()))
-		n13, err := m.LeftOperator.MarshalTo(dAtA[i:])
+		n14, err := m.LeftOperator.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n13
+		i += n14
 	}
 	return i, nil
 }
@@ -2267,11 +2467,11 @@ func (m *LogicalOperator_LeftStringCondition) MarshalTo(dAtA []byte) (int, error
 		dAtA[i] = 0x12
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.LeftStringCondition.Size()))
-		n14, err := m.LeftStringCondition.MarshalTo(dAtA[i:])
+		n15, err := m.LeftStringCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n14
+		i += n15
 	}
 	return i, nil
 }
@@ -2281,11 +2481,11 @@ func (m *LogicalOperator_LeftNumberCondition) MarshalTo(dAtA []byte) (int, error
 		dAtA[i] = 0x1a
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.LeftNumberCondition.Size()))
-		n15, err := m.LeftNumberCondition.MarshalTo(dAtA[i:])
+		n16, err := m.LeftNumberCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n15
+		i += n16
 	}
 	return i, nil
 }
@@ -2295,11 +2495,11 @@ func (m *LogicalOperator_LeftNullCondition) MarshalTo(dAtA []byte) (int, error) 
 		dAtA[i] = 0x22
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.LeftNullCondition.Size()))
-		n16, err := m.LeftNullCondition.MarshalTo(dAtA[i:])
+		n17, err := m.LeftNullCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n16
+		i += n17
 	}
 	return i, nil
 }
@@ -2309,11 +2509,11 @@ func (m *LogicalOperator_RightOperator) MarshalTo(dAtA []byte) (int, error) {
 		dAtA[i] = 0x2a
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.RightOperator.Size()))
-		n17, err := m.RightOperator.MarshalTo(dAtA[i:])
+		n18, err := m.RightOperator.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n17
+		i += n18
 	}
 	return i, nil
 }
@@ -2323,11 +2523,11 @@ func (m *LogicalOperator_RightStringCondition) MarshalTo(dAtA []byte) (int, erro
 		dAtA[i] = 0x32
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.RightStringCondition.Size()))
-		n18, err := m.RightStringCondition.MarshalTo(dAtA[i:])
+		n19, err := m.RightStringCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n18
+		i += n19
 	}
 	return i, nil
 }
@@ -2337,11 +2537,11 @@ func (m *LogicalOperator_RightNumberCondition) MarshalTo(dAtA []byte) (int, erro
 		dAtA[i] = 0x3a
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.RightNumberCondition.Size()))
-		n19, err := m.RightNumberCondition.MarshalTo(dAtA[i:])
+		n20, err := m.RightNumberCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n19
+		i += n20
 	}
 	return i, nil
 }
@@ -2351,11 +2551,11 @@ func (m *LogicalOperator_RightNullCondition) MarshalTo(dAtA []byte) (int, error)
 		dAtA[i] = 0x42
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.RightNullCondition.Size()))
-		n20, err := m.RightNullCondition.MarshalTo(dAtA[i:])
+		n21, err := m.RightNullCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n20
+		i += n21
 	}
 	return i, nil
 }
@@ -2365,11 +2565,11 @@ func (m *LogicalOperator_LeftStringArrayCondition) MarshalTo(dAtA []byte) (int, 
 		dAtA[i] = 0x5a
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.LeftStringArrayCondition.Size()))
-		n21, err := m.LeftStringArrayCondition.MarshalTo(dAtA[i:])
+		n22, err := m.LeftStringArrayCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n21
+		i += n22
 	}
 	return i, nil
 }
@@ -2379,11 +2579,11 @@ func (m *LogicalOperator_LeftNumberArrayCondition) MarshalTo(dAtA []byte) (int, 
 		dAtA[i] = 0x62
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.LeftNumberArrayCondition.Size()))
-		n22, err := m.LeftNumberArrayCondition.MarshalTo(dAtA[i:])
+		n23, err := m.LeftNumberArrayCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n22
+		i += n23
 	}
 	return i, nil
 }
@@ -2393,11 +2593,11 @@ func (m *LogicalOperator_RightStringArrayCondition) MarshalTo(dAtA []byte) (int,
 		dAtA[i] = 0x6a
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.RightStringArrayCondition.Size()))
-		n23, err := m.RightStringArrayCondition.MarshalTo(dAtA[i:])
+		n24, err := m.RightStringArrayCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n23
+		i += n24
 	}
 	return i, nil
 }
@@ -2407,11 +2607,11 @@ func (m *LogicalOperator_RightNumberArrayCondition) MarshalTo(dAtA []byte) (int,
 		dAtA[i] = 0x72
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.RightNumberArrayCondition.Size()))
-		n24, err := m.RightNumberArrayCondition.MarshalTo(dAtA[i:])
+		n25, err := m.RightNumberArrayCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n24
+		i += n25
 	}
 	return i, nil
 }
@@ -2421,11 +2621,11 @@ func (m *LogicalOperator_LeftArrayCondition) MarshalTo(dAtA []byte) (int, error)
 		dAtA[i] = 0x7a
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.LeftArrayCondition.Size()))
-		n25, err := m.LeftArrayCondition.MarshalTo(dAtA[i:])
+		n26, err := m.LeftArrayCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n25
+		i += n26
 	}
 	return i, nil
 }
@@ -2437,11 +2637,43 @@ func (m *LogicalOperator_RightArrayCondition) MarshalTo(dAtA []byte) (int, error
 		dAtA[i] = 0x1
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.RightArrayCondition.Size()))
-		n26, err := m.RightArrayCondition.MarshalTo(dAtA[i:])
+		n27, err := m.RightArrayCondition.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n26
+		i += n27
+	}
+	return i, nil
+}
+func (m *LogicalOperator_LeftJsonbCondition) MarshalTo(dAtA []byte) (int, error) {
+	i := 0
+	if m.LeftJsonbCondition != nil {
+		dAtA[i] = 0x8a
+		i++
+		dAtA[i] = 0x1
+		i++
+		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.LeftJsonbCondition.Size()))
+		n28, err := m.LeftJsonbCondition.MarshalTo(dAtA[i:])
+		if err != nil {
+			return 0, err
+		}
+		i += n28
+	}
+	return i, nil
+}
+func (m *LogicalOperator_RightJsonbCondition) MarshalTo(dAtA []byte) (int, error) {
+	i := 0
+	if m.RightJsonbCondition != nil {
+		dAtA[i] = 0x92
+		i++
+		dAtA[i] = 0x1
+		i++
+		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.RightJsonbCondition.Size()))
+		n29, err := m.RightJsonbCondition.MarshalTo(dAtA[i:])
+		if err != nil {
+			return 0, err
+		}
+		i += n29
 	}
 	return i, nil
 }
@@ -2737,6 +2969,72 @@ func (m *ArrayCondition) MarshalTo(dAtA []byte) (int, error) {
 	return i, nil
 }
 
+func (m *JsonbCondition) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalTo(dAtA)
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *JsonbCondition) MarshalTo(dAtA []byte) (int, error) {
+	var i int
+	_ = i
+	var l int
+	_ = l
+	if len(m.FieldPath) > 0 {
+		for _, s := range m.FieldPath {
+			dAtA[i] = 0xa
+			i++
+			l = len(s)
+			for l >= 1<<7 {
+				dAtA[i] = uint8(uint64(l)&0x7f | 0x80)
+				l >>= 7
+				i++
+			}
+			dAtA[i] = uint8(l)
+			i++
+			i += copy(dAtA[i:], s)
+		}
+	}
+	if len(m.Values) > 0 {
+		for _, s := range m.Values {
+			dAtA[i] = 0x12
+			i++
+			l = len(s)
+			for l >= 1<<7 {
+				dAtA[i] = uint8(uint64(l)&0x7f | 0x80)
+				l >>= 7
+				i++
+			}
+			dAtA[i] = uint8(l)
+			i++
+			i += copy(dAtA[i:], s)
+		}
+	}
+	if m.Type != 0 {
+		dAtA[i] = 0x18
+		i++
+		i = encodeVarintCollectionOperators(dAtA, i, uint64(m.Type))
+	}
+	if m.IsNegative {
+		dAtA[i] = 0x20
+		i++
+		if m.IsNegative {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i++
+	}
+	if m.XXX_unrecognized != nil {
+		i += copy(dAtA[i:], m.XXX_unrecognized)
+	}
+	return i, nil
+}
+
 func (m *NumberArrayCondition) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
@@ -2772,8 +3070,8 @@ func (m *NumberArrayCondition) MarshalTo(dAtA []byte) (int, error) {
 		i++
 		i = encodeVarintCollectionOperators(dAtA, i, uint64(len(m.Values)*8))
 		for _, num := range m.Values {
-			f27 := math.Float64bits(float64(num))
-			encoding_binary.LittleEndian.PutUint64(dAtA[i:], uint64(f27))
+			f30 := math.Float64bits(float64(num))
+			encoding_binary.LittleEndian.PutUint64(dAtA[i:], uint64(f30))
 			i += 8
 		}
 	}
@@ -3071,6 +3369,18 @@ func (m *Filtering_ArrayCondition) Size() (n int) {
 	}
 	return n
 }
+func (m *Filtering_JsonbCondition) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	if m.JsonbCondition != nil {
+		l = m.JsonbCondition.Size()
+		n += 1 + l + sovCollectionOperators(uint64(l))
+	}
+	return n
+}
 func (m *LogicalOperator) Size() (n int) {
 	if m == nil {
 		return 0
@@ -3263,6 +3573,30 @@ func (m *LogicalOperator_RightArrayCondition) Size() (n int) {
 	}
 	return n
 }
+func (m *LogicalOperator_LeftJsonbCondition) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	if m.LeftJsonbCondition != nil {
+		l = m.LeftJsonbCondition.Size()
+		n += 2 + l + sovCollectionOperators(uint64(l))
+	}
+	return n
+}
+func (m *LogicalOperator_RightJsonbCondition) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	if m.RightJsonbCondition != nil {
+		l = m.RightJsonbCondition.Size()
+		n += 2 + l + sovCollectionOperators(uint64(l))
+	}
+	return n
+}
 func (m *StringCondition) Size() (n int) {
 	if m == nil {
 		return 0
@@ -3370,6 +3704,36 @@ func (m *StringArrayCondition) Size() (n int) {
 }
 
 func (m *ArrayCondition) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	if len(m.FieldPath) > 0 {
+		for _, s := range m.FieldPath {
+			l = len(s)
+			n += 1 + l + sovCollectionOperators(uint64(l))
+		}
+	}
+	if len(m.Values) > 0 {
+		for _, s := range m.Values {
+			l = len(s)
+			n += 1 + l + sovCollectionOperators(uint64(l))
+		}
+	}
+	if m.Type != 0 {
+		n += 1 + sovCollectionOperators(uint64(m.Type))
+	}
+	if m.IsNegative {
+		n += 2
+	}
+	if m.XXX_unrecognized != nil {
+		n += len(m.XXX_unrecognized)
+	}
+	return n
+}
+
+func (m *JsonbCondition) Size() (n int) {
 	if m == nil {
 		return 0
 	}
@@ -4294,6 +4658,38 @@ func (m *Filtering) Unmarshal(dAtA []byte) error {
 			}
 			m.Root = &Filtering_ArrayCondition{v}
 			iNdEx = postIndex
+		case 8:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field JsonbCondition", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowCollectionOperators
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthCollectionOperators
+			}
+			postIndex := iNdEx + msglen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			v := &JsonbCondition{}
+			if err := v.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			m.Root = &Filtering_JsonbCondition{v}
+			iNdEx = postIndex
 		default:
 			iNdEx = preIndex
 			skippy, err := skipCollectionOperators(dAtA[iNdEx:])
@@ -4831,6 +5227,70 @@ func (m *LogicalOperator) Unmarshal(dAtA []byte) error {
 				return err
 			}
 			m.Right = &LogicalOperator_RightArrayCondition{v}
+			iNdEx = postIndex
+		case 17:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field LeftJsonbCondition", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowCollectionOperators
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthCollectionOperators
+			}
+			postIndex := iNdEx + msglen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			v := &JsonbCondition{}
+			if err := v.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			m.Left = &LogicalOperator_LeftJsonbCondition{v}
+			iNdEx = postIndex
+		case 18:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field RightJsonbCondition", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowCollectionOperators
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthCollectionOperators
+			}
+			postIndex := iNdEx + msglen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			v := &JsonbCondition{}
+			if err := v.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			m.Right = &LogicalOperator_RightJsonbCondition{v}
 			iNdEx = postIndex
 		default:
 			iNdEx = preIndex
@@ -5528,6 +5988,154 @@ func (m *ArrayCondition) Unmarshal(dAtA []byte) error {
 	}
 	return nil
 }
+func (m *JsonbCondition) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowCollectionOperators
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= (uint64(b) & 0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: JsonbCondition: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: JsonbCondition: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field FieldPath", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowCollectionOperators
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= (uint64(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLengthCollectionOperators
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.FieldPath = append(m.FieldPath, string(dAtA[iNdEx:postIndex]))
+			iNdEx = postIndex
+		case 2:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Values", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowCollectionOperators
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= (uint64(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLengthCollectionOperators
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Values = append(m.Values, string(dAtA[iNdEx:postIndex]))
+			iNdEx = postIndex
+		case 3:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Type", wireType)
+			}
+			m.Type = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowCollectionOperators
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.Type |= (JsonbCondition_Type(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 4:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field IsNegative", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowCollectionOperators
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.IsNegative = bool(v != 0)
+		default:
+			iNdEx = preIndex
+			skippy, err := skipCollectionOperators(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if skippy < 0 {
+				return ErrInvalidLengthCollectionOperators
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.XXX_unrecognized = append(m.XXX_unrecognized, dAtA[iNdEx:iNdEx+skippy]...)
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
 func (m *NumberArrayCondition) Unmarshal(dAtA []byte) error {
 	l := len(dAtA)
 	iNdEx := 0
@@ -6040,85 +6648,89 @@ var (
 )
 
 func init() {
-	proto.RegisterFile("query/collection_operators.proto", fileDescriptor_collection_operators_d79f2769170eed92)
+	proto.RegisterFile("query/collection_operators.proto", fileDescriptor_collection_operators_a0e0106fa1d22079)
 }
 
-var fileDescriptor_collection_operators_d79f2769170eed92 = []byte{
-	// 1212 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xac, 0x57, 0xcd, 0x6e, 0xdb, 0x46,
-	0x10, 0xd6, 0x4a, 0xa4, 0x64, 0x8e, 0x6d, 0x89, 0x59, 0x2b, 0x8e, 0x6c, 0x27, 0x8e, 0x42, 0x14,
-	0xa8, 0x0b, 0xd4, 0x52, 0xab, 0xa2, 0x41, 0xe0, 0x00, 0x45, 0x65, 0x5b, 0xf9, 0x29, 0x12, 0xdb,
-	0xa1, 0x9c, 0x43, 0x73, 0x11, 0x56, 0xca, 0x8a, 0x26, 0x4c, 0x73, 0x55, 0x72, 0x95, 0x56, 0x7d,
-	0x0c, 0x1f, 0x8b, 0x3e, 0x45, 0xaf, 0x7d, 0x81, 0xdc, 0xd2, 0x63, 0x8f, 0x45, 0xfa, 0x22, 0xc5,
-	0x2e, 0x29, 0x89, 0xa4, 0xe8, 0x58, 0x4a, 0x7a, 0x31, 0xc9, 0xc1, 0xcc, 0xf7, 0xcd, 0xf7, 0x79,
-	0x66, 0x45, 0x42, 0xf5, 0xa7, 0x21, 0xf5, 0x46, 0xf5, 0x1e, 0x73, 0x1c, 0xda, 0xe3, 0x36, 0x73,
-	0x3b, 0x6c, 0x40, 0x3d, 0xc2, 0x99, 0xe7, 0xd7, 0x06, 0x1e, 0xe3, 0x0c, 0xaf, 0xd8, 0x6e, 0x9f,
-	0x75, 0x1d, 0xf6, 0x4b, 0x8d, 0x0c, 0xec, 0xcd, 0x2f, 0x65, 0xb0, 0xb7, 0x6b, 0x51, 0x77, 0xd7,
-	0xff, 0x99, 0x58, 0x16, 0xf5, 0xea, 0x6c, 0x20, 0x0a, 0xfd, 0x3a, 0x71, 0x5d, 0xc6, 0x89, 0xbc,
-	0x0f, 0x6a, 0x0d, 0x0e, 0x2b, 0x6d, 0xe6, 0xf1, 0x03, 0xcf, 0xe6, 0xd4, 0xb3, 0x09, 0xd6, 0x21,
-	0xc7, 0x89, 0x55, 0x41, 0x55, 0xb4, 0xa3, 0x99, 0xe2, 0x16, 0xdf, 0x07, 0x95, 0x79, 0xaf, 0xa9,
-	0x57, 0xc9, 0x56, 0xd1, 0x4e, 0xb1, 0x51, 0xad, 0x45, 0xd9, 0x6a, 0xd1, 0xe2, 0xda, 0xb1, 0xc8,
-	0x33, 0x83, 0x74, 0x63, 0x13, 0x54, 0xf9, 0x8c, 0x0b, 0x90, 0x6b, 0xb6, 0x0f, 0xf4, 0x0c, 0x5e,
-	0x02, 0xe5, 0xb0, 0xd5, 0x3e, 0xd0, 0x91, 0x41, 0xa0, 0x20, 0x0a, 0x6d, 0xd7, 0xc2, 0x0f, 0x40,
-	0xeb, 0x85, 0xf5, 0x7e, 0x05, 0x55, 0x73, 0x3b, 0xcb, 0x8d, 0xcd, 0xab, 0x29, 0xcc, 0x69, 0xf2,
-	0xde, 0xed, 0xcb, 0xe6, 0x06, 0xdc, 0x6a, 0xdc, 0x20, 0xdc, 0x21, 0xbe, 0xcc, 0xf4, 0x03, 0xcc,
-	0xdf, 0xb2, 0xa8, 0x60, 0xbc, 0x45, 0x50, 0x7c, 0x64, 0x53, 0xe7, 0x75, 0x9b, 0x86, 0xbe, 0xe1,
-	0xef, 0x21, 0xdf, 0x17, 0x91, 0x31, 0xcf, 0x4e, 0x9c, 0x27, 0x9e, 0x1d, 0x3c, 0xfa, 0x2d, 0x97,
-	0x7b, 0x23, 0x33, 0xac, 0xdb, 0x3c, 0x82, 0xe5, 0x48, 0x58, 0x98, 0x75, 0x4e, 0x47, 0x63, 0xb3,
-	0xce, 0xe9, 0x08, 0x7f, 0x01, 0xea, 0x1b, 0xe2, 0x0c, 0xa9, 0x34, 0x6b, 0xb9, 0xb1, 0x96, 0xc2,
-	0x60, 0x06, 0x19, 0x7b, 0xd9, 0x07, 0x68, 0xef, 0xb3, 0xcb, 0xe6, 0x3d, 0xb8, 0xdb, 0xd8, 0x98,
-	0x4a, 0x90, 0x44, 0x1d, 0x7f, 0xdc, 0x85, 0x94, 0xf2, 0x3b, 0x02, 0x55, 0x96, 0x62, 0x0c, 0x8a,
-	0x4b, 0x2e, 0x68, 0xc8, 0x28, 0xef, 0xf1, 0xd7, 0xa0, 0xf8, 0xc3, 0xae, 0x5f, 0xc9, 0x4a, 0x4d,
-	0x77, 0x52, 0x18, 0x6b, 0xed, 0x61, 0x37, 0x14, 0x22, 0x53, 0x37, 0x9f, 0x81, 0x36, 0x09, 0x7d,
-	0xb2, 0x08, 0xe3, 0x9d, 0x02, 0xda, 0x23, 0xdb, 0x11, 0xff, 0x15, 0xd7, 0xc2, 0x0f, 0x61, 0x69,
-	0x3c, 0x9f, 0x12, 0x73, 0xa6, 0xa5, 0x67, 0xcc, 0xb2, 0x7b, 0xc4, 0x39, 0x0e, 0x93, 0x9e, 0x64,
-	0xcc, 0x49, 0x01, 0xfe, 0x01, 0x74, 0x9f, 0x0b, 0x98, 0x4e, 0x8f, 0xb9, 0xaf, 0x6d, 0xe1, 0x40,
-	0xd8, 0x44, 0x02, 0xa4, 0x2d, 0xb3, 0x0e, 0xc6, 0x49, 0x4f, 0x32, 0x66, 0xc9, 0x8f, 0x87, 0x04,
-	0x96, 0x3b, 0xbc, 0xe8, 0x52, 0x2f, 0x82, 0x95, 0x4b, 0xc3, 0x3a, 0x92, 0x59, 0x31, 0x2c, 0x37,
-	0x1e, 0xc2, 0x87, 0x50, 0x74, 0x87, 0x8e, 0x13, 0x41, 0x52, 0x24, 0xd2, 0x56, 0x12, 0xc9, 0x71,
-	0xa2, 0x38, 0xab, 0x6e, 0x34, 0x80, 0x5f, 0xc1, 0x7a, 0xa8, 0x8e, 0x78, 0x1e, 0x19, 0x45, 0xd0,
-	0x54, 0x89, 0x66, 0xa4, 0x69, 0x6c, 0x8a, 0xd4, 0x28, 0x68, 0xd9, 0x4f, 0x89, 0x0b, 0xec, 0x50,
-	0x6d, 0x12, 0x3b, 0x9f, 0x86, 0x1d, 0x68, 0x9e, 0xc5, 0x76, 0x53, 0xe2, 0xf8, 0x31, 0x94, 0x92,
-	0xa0, 0x05, 0x09, 0x7a, 0x3b, 0x0e, 0x3a, 0x03, 0x57, 0x24, 0xb1, 0xc8, 0xde, 0xf6, 0x65, 0x73,
-	0x0b, 0x36, 0x1a, 0x6b, 0xd1, 0x71, 0x0f, 0xe7, 0x46, 0x0c, 0xfa, 0x7e, 0x1e, 0x14, 0x8f, 0x31,
-	0x6e, 0xfc, 0x0d, 0x50, 0x4a, 0x8c, 0x09, 0x3e, 0x84, 0x55, 0x87, 0xf6, 0x79, 0x67, 0xd1, 0xe1,
-	0x5a, 0x11, 0x55, 0x13, 0x94, 0x36, 0xdc, 0x94, 0x28, 0x1f, 0x3b, 0x65, 0x6b, 0xa2, 0x3a, 0x11,
-	0x9e, 0x80, 0x7e, 0xec, 0xb8, 0x49, 0xd0, 0x44, 0x18, 0x3f, 0x87, 0xb5, 0x10, 0x74, 0xf1, 0xb9,
-	0xbb, 0x11, 0x00, 0x46, 0x67, 0xef, 0x11, 0x14, 0x3d, 0xdb, 0x3a, 0x8b, 0xf8, 0xa7, 0xce, 0xe3,
-	0x1f, 0x32, 0x57, 0x65, 0xd9, 0xc4, 0xc0, 0x97, 0xb0, 0x1e, 0xe0, 0xcc, 0x38, 0x98, 0x9f, 0xc7,
-	0x41, 0x64, 0x96, 0x65, 0x79, 0xd2, 0xc2, 0x09, 0xec, 0x8c, 0x87, 0x85, 0x79, 0x3c, 0x1c, 0xc3,
-	0x26, 0x4d, 0x3c, 0x86, 0xf2, 0x18, 0x36, 0xe6, 0xe2, 0xd2, 0xf5, 0x2e, 0x22, 0x13, 0x87, 0x90,
-	0x51, 0x1b, 0xef, 0x83, 0xc2, 0x47, 0x03, 0x5a, 0xd1, 0xe4, 0x6f, 0xa1, 0xf1, 0x41, 0xf3, 0x6a,
-	0xa7, 0xa3, 0x01, 0x35, 0x65, 0x3e, 0xbe, 0x0b, 0xcb, 0xb6, 0xdf, 0x71, 0xa9, 0x45, 0xb8, 0xfd,
-	0x86, 0x56, 0xa0, 0x8a, 0x76, 0x96, 0x4c, 0xb0, 0xfd, 0xa3, 0x30, 0x82, 0x7b, 0xb0, 0x15, 0x1d,
-	0xcc, 0xe4, 0xbe, 0x2d, 0x2f, 0x70, 0x40, 0x54, 0xa6, 0x33, 0x9a, 0x58, 0xe4, 0x31, 0xc9, 0x15,
-	0x27, 0xc5, 0xca, 0x02, 0x27, 0x45, 0x65, 0x3a, 0xb3, 0x09, 0x12, 0x0a, 0xb7, 0x63, 0x13, 0x92,
-	0x64, 0x59, 0x9d, 0x5b, 0x0a, 0x32, 0x37, 0x22, 0xc3, 0x72, 0x15, 0xcd, 0x15, 0x62, 0x8a, 0x73,
-	0x8b, 0x19, 0xd3, 0xa4, 0xaa, 0x39, 0x81, 0xb2, 0xb4, 0x2c, 0x09, 0x5f, 0x9a, 0xeb, 0x00, 0xc4,
-	0xa2, 0x36, 0x81, 0x68, 0xc2, 0xcd, 0xa0, 0xf1, 0x24, 0xa4, 0x3e, 0x07, 0x24, 0x32, 0xd7, 0x64,
-	0x71, 0x3c, 0x6c, 0xdc, 0x02, 0x45, 0x0c, 0x9b, 0x7c, 0xd5, 0x3a, 0x3a, 0xd4, 0x33, 0x38, 0x0f,
-	0xd9, 0x63, 0x53, 0x47, 0xe2, 0x44, 0x15, 0x2d, 0xec, 0x17, 0x40, 0x95, 0x75, 0xc6, 0xbf, 0x08,
-	0x4a, 0xc9, 0xe5, 0xbb, 0x03, 0x10, 0xbc, 0x76, 0x0c, 0x08, 0x3f, 0x93, 0xef, 0x46, 0x9a, 0xa9,
-	0xc9, 0xc8, 0x09, 0xe1, 0x67, 0xb8, 0x1c, 0x7d, 0x1d, 0xd0, 0xc2, 0x5f, 0xfe, 0xc9, 0x26, 0xe4,
-	0xd2, 0x36, 0x21, 0xc1, 0xf0, 0x81, 0x4d, 0x50, 0x92, 0x9b, 0x60, 0xec, 0x87, 0x5a, 0xf2, 0x90,
-	0x6d, 0xbd, 0xd0, 0x33, 0x58, 0x03, 0xf5, 0x79, 0xf3, 0xf4, 0xe0, 0x89, 0x8e, 0x44, 0xe8, 0xf1,
-	0xa9, 0x9e, 0x95, 0xd7, 0x96, 0x9e, 0x13, 0xd7, 0x67, 0xa7, 0xba, 0x22, 0xaf, 0x2d, 0x5d, 0x15,
-	0xf2, 0x9f, 0xb6, 0x5e, 0xe8, 0x79, 0xe3, 0x1d, 0x82, 0x52, 0xf2, 0x2c, 0x58, 0x44, 0x25, 0x9a,
-	0x4b, 0x65, 0x82, 0x61, 0x21, 0x95, 0xb5, 0x84, 0xca, 0x40, 0x1a, 0x0a, 0xa5, 0x65, 0x43, 0x69,
-	0xb9, 0x50, 0x9a, 0x62, 0x1c, 0xc3, 0x6a, 0xfc, 0x24, 0xba, 0x46, 0x4e, 0xa2, 0x81, 0xec, 0x4c,
-	0x03, 0x7f, 0x22, 0x28, 0xa7, 0x2e, 0xd6, 0x35, 0xc0, 0xeb, 0x90, 0x97, 0xd6, 0x04, 0x2f, 0x9c,
-	0x9a, 0x19, 0x3e, 0xe1, 0x87, 0x31, 0xa7, 0x3e, 0xbf, 0x7e, 0xbd, 0x17, 0xb2, 0xab, 0x38, 0xb5,
-	0xeb, 0xe9, 0x91, 0x9e, 0x31, 0xfe, 0x40, 0x50, 0xfc, 0x7f, 0xfa, 0xfe, 0x36, 0xd6, 0xf7, 0xbd,
-	0x0f, 0x6d, 0xdf, 0x42, 0x1d, 0xdf, 0x08, 0x3b, 0xd6, 0x40, 0x6d, 0x9a, 0x66, 0xf3, 0x47, 0x3d,
-	0x23, 0x2d, 0x4f, 0x3d, 0x64, 0x16, 0x6a, 0x1d, 0xcd, 0x67, 0x79, 0x1a, 0xd1, 0x27, 0x59, 0xfe,
-	0x06, 0xe0, 0x84, 0x58, 0xb6, 0x4b, 0xc6, 0x2d, 0x0f, 0x88, 0x45, 0x3b, 0x9c, 0x9d, 0x53, 0x37,
-	0xfc, 0x78, 0xd0, 0x44, 0xe4, 0x54, 0x04, 0x44, 0xcb, 0xac, 0xdf, 0xf7, 0x29, 0x97, 0x93, 0xa7,
-	0x9a, 0xe1, 0x93, 0xd8, 0x32, 0xc7, 0xbe, 0xb0, 0xb9, 0xec, 0x59, 0x35, 0x83, 0x87, 0xbd, 0xad,
-	0xcb, 0x66, 0x05, 0xd6, 0x1b, 0xfa, 0xf4, 0xbd, 0x70, 0x20, 0x98, 0x82, 0x0f, 0xb9, 0x97, 0xb0,
-	0x74, 0x42, 0x2c, 0xfa, 0xd4, 0xed, 0xb3, 0xeb, 0x58, 0x31, 0x28, 0xbe, 0xfd, 0x2b, 0x0d, 0x39,
-	0xe5, 0x7d, 0xa4, 0x93, 0x5c, 0xb4, 0x93, 0xfd, 0xef, 0xde, 0xbe, 0xdf, 0x46, 0x7f, 0xbd, 0xdf,
-	0x46, 0xff, 0xbc, 0xdf, 0x46, 0xaf, 0xbe, 0xb2, 0x6c, 0x7e, 0x36, 0xec, 0xd6, 0x7a, 0xec, 0xa2,
-	0xee, 0xd9, 0x16, 0xb3, 0x19, 0xaf, 0xcb, 0x6e, 0x76, 0xc9, 0x60, 0xb0, 0xcb, 0x19, 0x73, 0xce,
-	0x6d, 0x5e, 0x97, 0x5f, 0xe2, 0x0f, 0xe5, 0xdf, 0x6e, 0x5e, 0x7e, 0x3f, 0x7f, 0xf3, 0x5f, 0x00,
-	0x00, 0x00, 0xff, 0xff, 0x54, 0x73, 0x08, 0x77, 0x9f, 0x0f, 0x00, 0x00,
+var fileDescriptor_collection_operators_a0e0106fa1d22079 = []byte{
+	// 1280 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xb4, 0x58, 0xdd, 0x4e, 0x1b, 0x47,
+	0x14, 0xf6, 0xd8, 0x5e, 0x83, 0x0f, 0x60, 0x96, 0x81, 0x10, 0x03, 0x09, 0x21, 0xab, 0x4a, 0xa5,
+	0x52, 0x31, 0xad, 0xab, 0x46, 0x11, 0x91, 0xaa, 0x1a, 0x70, 0xfe, 0x94, 0x00, 0x59, 0x13, 0xa9,
+	0xcd, 0x0d, 0x1a, 0x3b, 0xe3, 0x65, 0xc3, 0xb2, 0xe3, 0xee, 0x8e, 0xd3, 0xba, 0x8f, 0xc1, 0x55,
+	0x55, 0xf5, 0x29, 0xda, 0xcb, 0xbe, 0x40, 0xee, 0xda, 0x47, 0xa8, 0xd2, 0xf7, 0xa8, 0xaa, 0x99,
+	0x1d, 0xdb, 0xbb, 0xe3, 0x25, 0xd8, 0x49, 0x7b, 0x13, 0xef, 0x1e, 0x9d, 0xf3, 0x9d, 0xef, 0xfb,
+	0x72, 0xe6, 0x30, 0x36, 0x6c, 0x7c, 0xd7, 0xa5, 0x41, 0x6f, 0xbb, 0xc5, 0x3c, 0x8f, 0xb6, 0xb8,
+	0xcb, 0xfc, 0x13, 0xd6, 0xa1, 0x01, 0xe1, 0x2c, 0x08, 0x2b, 0x9d, 0x80, 0x71, 0x86, 0x67, 0x5d,
+	0xbf, 0xcd, 0x9a, 0x1e, 0xfb, 0xa1, 0x42, 0x3a, 0xee, 0xea, 0xa7, 0x32, 0xd8, 0xda, 0x72, 0xa8,
+	0xbf, 0x15, 0x7e, 0x4f, 0x1c, 0x87, 0x06, 0xdb, 0xac, 0x23, 0x0a, 0xc3, 0x6d, 0xe2, 0xfb, 0x8c,
+	0x13, 0xf9, 0x1c, 0xd5, 0x5a, 0x1c, 0x66, 0x1b, 0x2c, 0xe0, 0x7b, 0x81, 0xcb, 0x69, 0xe0, 0x12,
+	0x6c, 0x42, 0x8e, 0x13, 0xa7, 0x8c, 0x36, 0xd0, 0x66, 0xd1, 0x16, 0x8f, 0xf8, 0x0e, 0x18, 0x2c,
+	0x78, 0x49, 0x83, 0x72, 0x76, 0x03, 0x6d, 0x96, 0xaa, 0x1b, 0x95, 0x78, 0xb7, 0x4a, 0xbc, 0xb8,
+	0x72, 0x28, 0xf2, 0xec, 0x28, 0xdd, 0x5a, 0x05, 0x43, 0xbe, 0xe3, 0x29, 0xc8, 0xd5, 0x1a, 0x7b,
+	0x66, 0x06, 0x4f, 0x43, 0x7e, 0xbf, 0xde, 0xd8, 0x33, 0x91, 0x45, 0x60, 0x4a, 0x14, 0xba, 0xbe,
+	0x83, 0xef, 0x42, 0xb1, 0xa5, 0xea, 0xc3, 0x32, 0xda, 0xc8, 0x6d, 0xce, 0x54, 0x57, 0x2f, 0x6f,
+	0x61, 0x0f, 0x93, 0x77, 0x6e, 0x5c, 0xd4, 0x56, 0xe0, 0x7a, 0x75, 0x81, 0x70, 0x8f, 0x84, 0x32,
+	0x33, 0x8c, 0x30, 0x7f, 0xce, 0xa2, 0x29, 0xeb, 0x0d, 0x82, 0xd2, 0x7d, 0x97, 0x7a, 0x2f, 0x1b,
+	0x54, 0xf9, 0x86, 0xbf, 0x86, 0x42, 0x5b, 0x44, 0xfa, 0x7d, 0x36, 0x93, 0x7d, 0x92, 0xd9, 0xd1,
+	0x6b, 0x58, 0xf7, 0x79, 0xd0, 0xb3, 0x55, 0xdd, 0xea, 0x01, 0xcc, 0xc4, 0xc2, 0xc2, 0xac, 0x33,
+	0xda, 0xeb, 0x9b, 0x75, 0x46, 0x7b, 0xf8, 0x13, 0x30, 0x5e, 0x13, 0xaf, 0x4b, 0xa5, 0x59, 0x33,
+	0xd5, 0xc5, 0x94, 0x0e, 0x76, 0x94, 0xb1, 0x93, 0xbd, 0x8b, 0x76, 0x3e, 0xba, 0xa8, 0xdd, 0x86,
+	0x5b, 0xd5, 0x95, 0xa1, 0x04, 0xd9, 0xe8, 0x24, 0xec, 0xb3, 0x90, 0x52, 0x7e, 0x41, 0x60, 0xc8,
+	0x52, 0x8c, 0x21, 0xef, 0x93, 0x73, 0xaa, 0x3a, 0xca, 0x67, 0xfc, 0x39, 0xe4, 0xc3, 0x6e, 0x33,
+	0x2c, 0x67, 0xa5, 0xa6, 0x9b, 0x29, 0x1d, 0x2b, 0x8d, 0x6e, 0x53, 0x09, 0x91, 0xa9, 0xab, 0x4f,
+	0xa0, 0x38, 0x08, 0x7d, 0xb0, 0x08, 0xeb, 0x27, 0x03, 0x8a, 0xf7, 0x5d, 0x4f, 0xfc, 0xaf, 0xf8,
+	0x0e, 0xbe, 0x07, 0xd3, 0xfd, 0xf9, 0x94, 0x98, 0x23, 0x94, 0x9e, 0x30, 0xc7, 0x6d, 0x11, 0xef,
+	0x50, 0x25, 0x3d, 0xcc, 0xd8, 0x83, 0x02, 0xfc, 0x18, 0xcc, 0x90, 0x0b, 0x98, 0x93, 0x16, 0xf3,
+	0x5f, 0xba, 0xc2, 0x01, 0x45, 0x42, 0x03, 0x69, 0xc8, 0xac, 0xbd, 0x7e, 0xd2, 0xc3, 0x8c, 0x3d,
+	0x1f, 0x26, 0x43, 0x02, 0xcb, 0xef, 0x9e, 0x37, 0x69, 0x10, 0xc3, 0xca, 0xa5, 0x61, 0x1d, 0xc8,
+	0xac, 0x04, 0x96, 0x9f, 0x0c, 0xe1, 0x7d, 0x28, 0xf9, 0x5d, 0xcf, 0x8b, 0x21, 0xe5, 0x25, 0xd2,
+	0x9a, 0x8e, 0xe4, 0x79, 0x71, 0x9c, 0x39, 0x3f, 0x1e, 0xc0, 0x2f, 0x60, 0x59, 0xa9, 0x23, 0x41,
+	0x40, 0x7a, 0x31, 0x34, 0x43, 0xa2, 0x59, 0x69, 0x1a, 0x6b, 0x22, 0x35, 0x0e, 0xba, 0x14, 0xa6,
+	0xc4, 0x05, 0xb6, 0x52, 0xab, 0x63, 0x17, 0xd2, 0xb0, 0x23, 0xcd, 0xa3, 0xd8, 0x7e, 0x4a, 0x1c,
+	0x3f, 0x80, 0x79, 0x1d, 0x74, 0x4a, 0x82, 0xde, 0x48, 0x82, 0x8e, 0xc0, 0x95, 0xc8, 0x08, 0xd0,
+	0xab, 0x90, 0xf9, 0xcd, 0x18, 0xd0, 0x74, 0x1a, 0xd0, 0x63, 0x91, 0x94, 0x00, 0x7a, 0x95, 0x88,
+	0xec, 0xac, 0x5f, 0xd4, 0xd6, 0x60, 0xa5, 0xba, 0x18, 0x3f, 0x37, 0x6a, 0x00, 0xc5, 0x89, 0xd9,
+	0x2d, 0x40, 0x3e, 0x60, 0x8c, 0x5b, 0xff, 0xcc, 0xc0, 0xbc, 0x36, 0x6f, 0x78, 0x1f, 0xe6, 0x3c,
+	0xda, 0xe6, 0x27, 0x93, 0x4e, 0xe9, 0xac, 0xa8, 0x1a, 0xa0, 0x34, 0xe0, 0x9a, 0x44, 0x79, 0xdf,
+	0x71, 0x5d, 0x14, 0xd5, 0x5a, 0x78, 0x00, 0xfa, 0xbe, 0x73, 0x2b, 0x41, 0xb5, 0x30, 0x7e, 0x0a,
+	0x8b, 0x0a, 0x74, 0xf2, 0x01, 0x5e, 0x88, 0x00, 0xe3, 0x43, 0x7c, 0x1f, 0x4a, 0x81, 0xeb, 0x9c,
+	0xc6, 0xfc, 0x33, 0xc6, 0xf1, 0x0f, 0xd9, 0x73, 0xb2, 0x6c, 0x60, 0xe0, 0x73, 0x58, 0x8e, 0x70,
+	0x46, 0x1c, 0x2c, 0x8c, 0xe3, 0x20, 0xb2, 0x97, 0x64, 0xb9, 0x6e, 0xe1, 0x00, 0x76, 0xc4, 0xc3,
+	0xa9, 0x71, 0x3c, 0xec, 0xc3, 0xea, 0x26, 0x1e, 0xc2, 0x52, 0x1f, 0x36, 0xe1, 0xe2, 0xf4, 0xd5,
+	0x2e, 0x22, 0x1b, 0x2b, 0xc8, 0xb8, 0x8d, 0x77, 0x20, 0xcf, 0x7b, 0x1d, 0x5a, 0x2e, 0xca, 0x3f,
+	0xaa, 0xd6, 0x3b, 0xcd, 0xab, 0x1c, 0xf7, 0x3a, 0xd4, 0x96, 0xf9, 0xf8, 0x16, 0xcc, 0xb8, 0xe1,
+	0x89, 0x4f, 0x1d, 0xc2, 0xdd, 0xd7, 0xb4, 0x0c, 0x1b, 0x68, 0x73, 0xda, 0x06, 0x37, 0x3c, 0x50,
+	0x11, 0xdc, 0x82, 0xb5, 0xf8, 0x60, 0xea, 0x07, 0x77, 0x66, 0x82, 0x4d, 0x53, 0x1e, 0xce, 0xa8,
+	0xb6, 0x11, 0xfa, 0x4d, 0x2e, 0x59, 0x39, 0xb3, 0x13, 0xac, 0x9c, 0xf2, 0x70, 0x66, 0xb5, 0x26,
+	0x14, 0x6e, 0x24, 0x26, 0x44, 0xef, 0x32, 0x37, 0xb6, 0x14, 0x64, 0xaf, 0xc4, 0x86, 0xe5, 0xb2,
+	0x36, 0x97, 0x88, 0x29, 0x8d, 0x2d, 0xa6, 0xdf, 0x26, 0x55, 0xcd, 0x11, 0x2c, 0x49, 0xcb, 0x74,
+	0xf8, 0xf9, 0xb1, 0x36, 0x29, 0x16, 0xb5, 0x1a, 0xa2, 0x0d, 0xd7, 0x22, 0xe2, 0x3a, 0xa4, 0x39,
+	0x06, 0x24, 0xb2, 0x17, 0x65, 0xf1, 0x25, 0x2c, 0xf5, 0x35, 0xbd, 0x30, 0xd6, 0x9a, 0x96, 0x2c,
+	0x93, 0xd1, 0x21, 0x4b, 0x1d, 0x12, 0x8f, 0x01, 0xd9, 0x67, 0x99, 0x0c, 0x5b, 0xd7, 0x21, 0x2f,
+	0x8e, 0x84, 0xbc, 0x59, 0x1e, 0xec, 0x9b, 0x19, 0x5c, 0x80, 0xec, 0xa1, 0x6d, 0x22, 0xb1, 0xf7,
+	0x05, 0x85, 0xdd, 0x29, 0x30, 0x64, 0x9d, 0xf5, 0x37, 0x82, 0x79, 0x7d, 0x45, 0xdc, 0x04, 0x88,
+	0x6e, 0x59, 0x1d, 0xc2, 0x4f, 0xe5, 0x55, 0xb0, 0x68, 0x17, 0x65, 0xe4, 0x88, 0xf0, 0x53, 0xbc,
+	0x14, 0xbf, 0xfd, 0x14, 0xd5, 0x45, 0x67, 0x70, 0x5e, 0x73, 0x69, 0xe7, 0x55, 0xeb, 0xf0, 0x8e,
+	0xf3, 0x9a, 0xd7, 0xcf, 0xab, 0xb5, 0xab, 0xb4, 0x14, 0x20, 0x5b, 0x7f, 0x66, 0x66, 0x70, 0x11,
+	0x8c, 0xa7, 0xb5, 0xe3, 0xbd, 0x87, 0x26, 0x12, 0xa1, 0x07, 0xc7, 0x66, 0x56, 0x7e, 0xd6, 0xcd,
+	0x9c, 0xf8, 0x7c, 0x72, 0x6c, 0xe6, 0xe5, 0x67, 0xdd, 0x34, 0x84, 0xfc, 0x47, 0xf5, 0x67, 0x66,
+	0xc1, 0xfa, 0x03, 0xc1, 0xbc, 0xbe, 0xb1, 0x26, 0x51, 0x89, 0xc6, 0x52, 0xa9, 0x75, 0x98, 0x48,
+	0x65, 0x45, 0x53, 0x19, 0x49, 0x43, 0x4a, 0x5a, 0x56, 0x49, 0xcb, 0x29, 0x69, 0x79, 0xeb, 0x10,
+	0xe6, 0x92, 0xfb, 0xf2, 0x0a, 0x39, 0x1a, 0x81, 0xec, 0x08, 0x81, 0xdf, 0x11, 0x2c, 0xa5, 0x1e,
+	0xff, 0x2b, 0x80, 0x97, 0xa1, 0x20, 0xad, 0x89, 0xee, 0xd7, 0x45, 0x5b, 0xbd, 0xe1, 0x7b, 0x09,
+	0xa7, 0x3e, 0xbe, 0x7a, 0x09, 0x4d, 0x64, 0x57, 0x69, 0x68, 0xd7, 0xa3, 0x03, 0x33, 0x63, 0xfd,
+	0x8a, 0xa0, 0xf4, 0xdf, 0xf0, 0xfe, 0x32, 0xc1, 0xfb, 0xf6, 0xbb, 0x76, 0xc4, 0x44, 0x8c, 0x17,
+	0x14, 0xe3, 0x22, 0x18, 0x35, 0xdb, 0xae, 0x7d, 0x6b, 0x66, 0xac, 0xdf, 0x10, 0x94, 0xb4, 0x65,
+	0xf0, 0x7f, 0x90, 0x4e, 0xb6, 0x98, 0x88, 0x34, 0x56, 0xa4, 0x01, 0x0a, 0xf5, 0x6f, 0x8e, 0x0e,
+	0xed, 0x63, 0x33, 0x23, 0x07, 0x25, 0x75, 0x81, 0x4f, 0xc4, 0x1d, 0x8d, 0x37, 0x28, 0x69, 0x8d,
+	0x3e, 0x68, 0x50, 0x5e, 0x03, 0x1c, 0x11, 0xc7, 0xf5, 0x49, 0x9f, 0x72, 0x87, 0x38, 0xf4, 0x84,
+	0xb3, 0x33, 0xea, 0xab, 0x6f, 0x78, 0x45, 0x11, 0x39, 0x16, 0x01, 0x41, 0x99, 0xb5, 0xdb, 0x21,
+	0xe5, 0xf2, 0xbc, 0x18, 0xb6, 0x7a, 0x13, 0xbb, 0xc1, 0x73, 0xcf, 0x5d, 0x2e, 0x39, 0x1b, 0x76,
+	0xf4, 0xb2, 0xb3, 0x76, 0x51, 0x2b, 0xc3, 0x72, 0xd5, 0x1c, 0xde, 0xb9, 0x3b, 0xa2, 0x53, 0xf4,
+	0x6d, 0xfb, 0x39, 0x4c, 0x1f, 0x11, 0x87, 0x3e, 0xf2, 0xdb, 0xec, 0xaa, 0xae, 0x18, 0xf2, 0xa1,
+	0xfb, 0x23, 0x55, 0x3d, 0xe5, 0x73, 0x8c, 0x49, 0x2e, 0xce, 0x64, 0xf7, 0xab, 0x37, 0x6f, 0xd7,
+	0xd1, 0x9f, 0x6f, 0xd7, 0xd1, 0x5f, 0x6f, 0xd7, 0xd1, 0x8b, 0xcf, 0x1c, 0x97, 0x9f, 0x76, 0x9b,
+	0x95, 0x16, 0x3b, 0xdf, 0x0e, 0x5c, 0x87, 0xb9, 0x8c, 0x6f, 0x4b, 0x36, 0x5b, 0xa4, 0xd3, 0xd9,
+	0xe2, 0x8c, 0x79, 0x67, 0x2e, 0xdf, 0x96, 0x3f, 0x97, 0xdc, 0x93, 0xff, 0x36, 0x0b, 0xf2, 0x47,
+	0x8e, 0x2f, 0xfe, 0x0d, 0x00, 0x00, 0xff, 0xff, 0x0e, 0x04, 0xc7, 0x94, 0x44, 0x11, 0x00, 0x00,
 }

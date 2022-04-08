@@ -205,6 +205,21 @@ func (c *ArrayCondition) Filter(obj interface{}) (bool, error) {
 	}
 }
 
+func (c *JsonbCondition) Filter(obj interface{}) (bool, error) {
+	fv := fieldByFieldPath(obj, c.FieldPath)
+	fv = dereferenceValue(fv)
+	if fv.Kind() != reflect.String {
+		return false, &TypeMismatchError{"string", c.FieldPath}
+	}
+	s := fv.String()
+	switch c.Type {
+	case JsonbCondition_EXPORT:
+		return negateIfNeeded(stringInSlice(s, c.Values), c.IsNegative), nil
+	default:
+		return false, &UnsupportedOperatorError{"[]string", c.Type.String()}
+	}
+}
+
 func stringInSlice(s string, slice []string) bool {
 	for _, val := range slice {
 		if val == s {
@@ -394,6 +409,8 @@ func (m *Filtering) SetRoot(r interface{}) error {
 		m.Root = &Filtering_NumberArrayCondition{x}
 	case *ArrayCondition:
 		m.Root = &Filtering_ArrayCondition{x}
+	case *JsonbCondition:
+		m.Root = &Filtering_JsonbCondition{x}
 	case nil:
 		m.Root = nil
 	default:
@@ -419,6 +436,8 @@ func (m *LogicalOperator) SetLeft(l interface{}) error {
 		m.Left = &LogicalOperator_LeftNumberArrayCondition{x}
 	case *ArrayCondition:
 		m.Left = &LogicalOperator_LeftArrayCondition{x}
+	case *JsonbCondition:
+		m.Left = &LogicalOperator_LeftJsonbCondition{x}
 	case nil:
 		m.Left = nil
 	default:
@@ -444,6 +463,8 @@ func (m *LogicalOperator) SetRight(r interface{}) error {
 		m.Right = &LogicalOperator_RightNumberArrayCondition{x}
 	case *ArrayCondition:
 		m.Right = &LogicalOperator_RightArrayCondition{x}
+	case *JsonbCondition:
+		m.Right = &LogicalOperator_RightJsonbCondition{x}
 	case nil:
 		m.Right = nil
 	default:

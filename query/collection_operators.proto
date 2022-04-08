@@ -72,6 +72,7 @@ message Filtering {
         StringArrayCondition string_array_condition = 5;
         NumberArrayCondition number_array_condition = 6;
         ArrayCondition array_condition = 7;
+        JsonbCondition jsonb_condition = 8;
     }
 }
 
@@ -88,6 +89,7 @@ message LogicalOperator {
         StringArrayCondition left_string_array_condition = 11;
         NumberArrayCondition left_number_array_condition = 12;
         ArrayCondition left_array_condition = 15;
+        JsonbCondition left_jsonb_condition = 17;
     }
     oneof right {
         LogicalOperator right_operator = 5;
@@ -97,6 +99,7 @@ message LogicalOperator {
         StringArrayCondition right_string_array_condition = 13;
         NumberArrayCondition right_number_array_condition = 14;
         ArrayCondition right_array_condition = 16;
+        JsonbCondition right_jsonb_condition = 18;
     }
     enum Type {
         AND = 0;
@@ -172,6 +175,16 @@ message ArrayCondition {
     repeated string values = 2;
     enum Type {
         ARRAY = 0;
+    }
+    Type type = 3;
+    bool is_negative = 4;
+}
+
+message JsonbCondition {
+    repeated string field_path = 1;
+    repeated string values = 2;
+    enum Type {
+        EXPORT = 0;
     }
     Type type = 3;
     bool is_negative = 4;

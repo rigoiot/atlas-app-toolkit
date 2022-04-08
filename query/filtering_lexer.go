@@ -176,6 +176,16 @@ func (t ArrayFuncToken) String() string {
 	return "@> array"
 }
 
+// JsonbExportToken export jsonb field operator
+type JsonbExportToken struct {
+	TokenBase
+	Value string
+}
+
+func (t JsonbExportToken) String() string {
+	return "->"
+}
+
 // GtToken represents greater than operator.
 type GtToken struct {
 	TokenBase
@@ -463,6 +473,27 @@ func (lexer *filteringLexer) NextToken() (Token, error) {
 		case lexer.curChar == '~':
 			lexer.advance()
 			return MatchToken{}, nil
+		case lexer.curChar == '#':
+			lexer.advance()
+			if lexer.curChar == '>' {
+				filed := "->"
+				lexer.advance()
+				for !lexer.eof {
+					filed += string(lexer.curChar)
+					lexer.advance()
+					if lexer.curChar == '@' {
+						lexer.advance()
+						if lexer.curChar == '>' {
+							lexer.advance()
+							if unicode.IsSpace(lexer.curChar) {
+								lexer.advance()
+								return JsonbExportToken{Value: filed}, nil
+							}
+						}
+					}
+				}
+			}
+			return nil, &UnexpectedSymbolError{lexer.curChar, lexer.pos}
 		case lexer.curChar == '@':
 			lexer.advance()
 			if lexer.curChar == '>' {

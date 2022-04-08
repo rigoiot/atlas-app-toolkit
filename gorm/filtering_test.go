@@ -268,3 +268,37 @@ func TestGormFiltering(t *testing.T) {
 		assert.IsType(t, test.err, err)
 	}
 }
+
+func TestJsonbFiltering(t *testing.T) {
+
+	tests := []struct {
+		rest  string
+		gorm  string
+		args  []interface{}
+		assoc map[string]struct{}
+		err   error
+	}{
+		// {
+		// 	"biz_data @> array['a','b','c']",
+		// 	"(biz_data  @> ARRAY[?, ?, ?])",
+		// 	[]interface{}{"a", "b", "c"},
+		// 	nil,
+		// 	nil,
+		// },
+		{
+			"biz_data #> 'id' @> ['a','b','c'] and id == 'asd'",
+			"((biz_data-> 'id'  @> [?, ?, ?]) AND (entities.id = ?))",
+			[]interface{}{"a", "b", "c", "convertedid"},
+			nil,
+			nil,
+		},
+	}
+
+	for _, test := range tests {
+		gorm, args, assoc, err := FilterStringToGorm(context.Background(), test.rest, &Entity{}, &EntityProto{})
+		assert.Equal(t, test.gorm, gorm)
+		assert.Equal(t, test.args, args)
+		assert.Equal(t, test.assoc, assoc)
+		assert.IsType(t, test.err, err)
+	}
+}

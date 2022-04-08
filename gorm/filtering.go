@@ -44,6 +44,8 @@ func FilteringToGorm(ctx context.Context, m *query.Filtering, obj interface{}, p
 		return StringArrayConditionToGorm(ctx, r.StringArrayCondition, obj, pb)
 	case *query.Filtering_ArrayCondition:
 		return ArrayConditionToGorm(ctx, r.ArrayCondition, obj, pb)
+	case *query.Filtering_JsonbCondition:
+		return JsonbConditionToGorm(ctx, r.JsonbCondition, obj, pb)
 	default:
 		return "", nil, nil, fmt.Errorf("%T type is not supported in Filtering", r)
 	}
@@ -70,6 +72,8 @@ func LogicalOperatorToGorm(ctx context.Context, lop *query.LogicalOperator, obj 
 		lres, largs, lAssocToJoin, err = StringArrayConditionToGorm(ctx, l.LeftStringArrayCondition, obj, pb)
 	case *query.LogicalOperator_LeftArrayCondition:
 		lres, largs, lAssocToJoin, err = ArrayConditionToGorm(ctx, l.LeftArrayCondition, obj, pb)
+	case *query.LogicalOperator_LeftJsonbCondition:
+		lres, largs, lAssocToJoin, err = JsonbConditionToGorm(ctx, l.LeftJsonbCondition, obj, pb)
 	default:
 		return "", nil, nil, fmt.Errorf("%T type is not supported in Filtering", l)
 	}
@@ -95,6 +99,8 @@ func LogicalOperatorToGorm(ctx context.Context, lop *query.LogicalOperator, obj 
 		rres, rargs, rAssocToJoin, err = StringArrayConditionToGorm(ctx, r.RightStringArrayCondition, obj, pb)
 	case *query.LogicalOperator_RightArrayCondition:
 		rres, rargs, rAssocToJoin, err = ArrayConditionToGorm(ctx, r.RightArrayCondition, obj, pb)
+	case *query.LogicalOperator_RightJsonbCondition:
+		rres, rargs, rAssocToJoin, err = JsonbConditionToGorm(ctx, r.RightJsonbCondition, obj, pb)
 	default:
 		return "", nil, nil, fmt.Errorf("%T type is not supported in Filtering", r)
 	}
@@ -359,4 +365,31 @@ func ArrayConditionToGorm(ctx context.Context, c *query.ArrayCondition, obj inte
 	}
 
 	return fmt.Sprintf("(%s %s %s[%s])", dbName, neg, o, strings.TrimSuffix(placeholder, ", ")), values, assocToJoin, nil
+}
+
+func JsonbConditionToGorm(ctx context.Context, c *query.JsonbCondition, obj interface{}, pb proto.Message) (string, []interface{}, map[string]struct{}, error) {
+	var assocToJoin map[string]struct{}
+	dbName, assoc, err := HandleFieldPath(ctx, c.FieldPath, obj)
+	if err != nil {
+		return "", nil, nil, err
+	}
+	o := "@>"
+	if assoc != "" {
+		assocToJoin = make(map[string]struct{})
+		assocToJoin[assoc] = struct{}{}
+	}
+
+	values := make([]interface{}, 0, len(c.Values))
+	placeholder := ""
+	for _, str := range c.Values {
+		placeholder += "?, "
+		if val, err := processStringCondition(ctx, c.FieldPath, str, pb); err == nil {
+			values = append(values, val)
+			continue
+		}
+
+		values = append(values, str)
+	}
+
+	return fmt.Sprintf("(%s %s [%s])", dbName, o, strings.TrimSuffix(placeholder, ", ")), values, assocToJoin, nil
 }
