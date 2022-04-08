@@ -286,8 +286,8 @@ func TestJsonbFiltering(t *testing.T) {
 		// 	nil,
 		// },
 		{
-			"biz_data #> 'id' @> ['a','b','c'] and id == 'asd'",
-			"((biz_data-> 'id'  @> [?, ?, ?]) AND (entities.id = ?))",
+			"biz_data #> 'id' @> ['a','b','c'] and id == 'convertedid'",
+			`((biz_data-> 'id'  @> '["?", "?", "?"]'::jsonb) AND (entities.id = ?))`,
 			[]interface{}{"a", "b", "c", "convertedid"},
 			nil,
 			nil,

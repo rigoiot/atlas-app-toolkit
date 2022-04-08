@@ -382,7 +382,7 @@ func JsonbConditionToGorm(ctx context.Context, c *query.JsonbCondition, obj inte
 	values := make([]interface{}, 0, len(c.Values))
 	placeholder := ""
 	for _, str := range c.Values {
-		placeholder += "?, "
+		placeholder += "\"?\", "
 		if val, err := processStringCondition(ctx, c.FieldPath, str, pb); err == nil {
 			values = append(values, val)
 			continue
@@ -391,5 +391,5 @@ func JsonbConditionToGorm(ctx context.Context, c *query.JsonbCondition, obj inte
 		values = append(values, str)
 	}
 
-	return fmt.Sprintf("(%s %s [%s])", dbName, o, strings.TrimSuffix(placeholder, ", ")), values, assocToJoin, nil
+	return fmt.Sprintf("(%s %s '[%s]'::jsonb)", dbName, o, strings.TrimSuffix(placeholder, ", ")), values, assocToJoin, nil
 }
