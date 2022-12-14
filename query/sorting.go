@@ -2,6 +2,7 @@ package query
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 )
 
@@ -22,6 +23,16 @@ func (c SortCriteria) GoString() string {
 	return fmt.Sprintf("%s %s", c.Tag, c.Order)
 }
 
+func ValidateName(name string) (err error) {
+
+	reg, err := regexp.MatchString(`[^a-zA-Z]+`, name)
+
+	if reg == true {
+		err = fmt.Errorf("invalid sort criteria: %s", name)
+	}
+	return
+}
+
 // ParseSorting parses raw string that represent sort criteria into a Sorting
 // data structure.
 // Provided string is supposed to be in accordance with the sorting collection
@@ -36,11 +47,17 @@ func ParseSorting(s string) (*Sorting, error) {
 		var c SortCriteria
 		switch len(v) {
 		case 1:
+			if err := ValidateName(v[0]); err != nil {
+				return nil, err
+			}
 			c.Tag, c.Order = v[0], SortCriteria_ASC
 		case 2:
 			if o, ok := SortCriteria_Order_value[strings.ToUpper(v[1])]; !ok {
 				return nil, fmt.Errorf("invalid sort order - %q in %q", v[1], craw)
 			} else {
+				if err := ValidateName(v[0]); err != nil {
+					return nil, err
+				}
 				c.Tag, c.Order = v[0], SortCriteria_Order(o)
 			}
 		default:
