@@ -531,3 +531,19 @@ func TestFilteringParserNegative(t *testing.T) {
 		assert.IsType(t, &UnexpectedSymbolError{}, err)
 	}
 }
+
+func TestFilteringParserNotArrayCondition(t *testing.T) {
+	filtering, err := ParseFiltering("field @<> array['abc', 'def']")
+
+	assert.NoError(t, err)
+	assert.Equal(t, &Filtering{
+		Root: &Filtering_ArrayCondition{
+			&ArrayCondition{
+				FieldPath:  []string{"field"},
+				Values:     []string{"abc", "def"},
+				Type:       ArrayCondition_ARRAY,
+				IsNegative: true,
+			},
+		},
+	}, filtering)
+}

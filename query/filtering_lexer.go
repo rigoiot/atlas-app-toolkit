@@ -176,6 +176,16 @@ func (t ArrayFuncToken) String() string {
 	return "@> array"
 }
 
+// NotArrayFuncToken 表示数组不包含操作符。
+type NotArrayFuncToken struct {
+	TokenBase
+}
+
+// String 返回数组不包含操作符的文本表示。
+func (t NotArrayFuncToken) String() string {
+	return "@<> array"
+}
+
 // JsonbExportToken export jsonb field operator
 type JsonbExportToken struct {
 	TokenBase
@@ -240,7 +250,7 @@ func (t InToken) String() string {
 	return "in"
 }
 
-//NumberArrayToken represent number array e.g. [1,2,5]
+// NumberArrayToken represent number array e.g. [1,2,5]
 type StringArrayToken struct {
 	TokenBase
 	Values []string
@@ -250,7 +260,7 @@ func (t StringArrayToken) String() string {
 	return fmt.Sprintf("%v", t.Values)
 }
 
-//NumberArrayToken represent number array e.g. [1,2,5]
+// NumberArrayToken represent number array e.g. [1,2,5]
 type NumberArrayToken struct {
 	TokenBase
 	Values []float64
@@ -458,7 +468,7 @@ func (lexer *filteringLexer) fieldOrReserved() (Token, error) {
 	}
 }
 
-// NextToken returns the next token from the expression.
+// NextToken 返回表达式中的下一个词法 token。
 func (lexer *filteringLexer) NextToken() (Token, error) {
 	for !lexer.eof {
 		switch {
@@ -496,6 +506,32 @@ func (lexer *filteringLexer) NextToken() (Token, error) {
 			return nil, &UnexpectedSymbolError{lexer.curChar, lexer.pos}
 		case lexer.curChar == '@':
 			lexer.advance()
+			if lexer.curChar == '<' {
+				lexer.advance()
+				if lexer.curChar == '>' {
+					lexer.advance()
+					if unicode.IsSpace(lexer.curChar) {
+						lexer.advance()
+					}
+					if lexer.curChar == 'a' {
+						lexer.advance()
+						if lexer.curChar == 'r' {
+							lexer.advance()
+							if lexer.curChar == 'r' {
+								lexer.advance()
+								if lexer.curChar == 'a' {
+									lexer.advance()
+									if lexer.curChar == 'y' {
+										lexer.advance()
+										return NotArrayFuncToken{}, nil
+									}
+								}
+							}
+						}
+					}
+				}
+				return nil, &UnexpectedSymbolError{lexer.curChar, lexer.pos}
+			}
 			if lexer.curChar == '>' {
 				lexer.advance()
 				if unicode.IsSpace(lexer.curChar) {

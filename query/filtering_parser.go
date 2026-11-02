@@ -199,6 +199,7 @@ func (p *filteringParser) factor() (FilteringExpression, error) {
 	}
 }
 
+// condition 解析字段条件，并构造对应的过滤表达式节点。
 func (p *filteringParser) condition() (FilteringExpression, error) {
 	field, ok := p.curToken.(FieldToken)
 	if !ok {
@@ -298,7 +299,8 @@ func (p *filteringParser) condition() (FilteringExpression, error) {
 		default:
 			return nil, &UnexpectedTokenError{p.curToken}
 		}
-	case ArrayFuncToken:
+	case ArrayFuncToken, NotArrayFuncToken:
+		_, isNegative := p.curToken.(NotArrayFuncToken)
 		if err := p.eatToken(); err != nil {
 			return nil, err
 		}
@@ -309,9 +311,10 @@ func (p *filteringParser) condition() (FilteringExpression, error) {
 			}
 
 			return &ArrayCondition{
-				FieldPath: strings.Split(field.Value, "."),
-				Values:    token.Values,
-				Type:      ArrayCondition_ARRAY,
+				FieldPath:  strings.Split(field.Value, "."),
+				Values:     token.Values,
+				Type:       ArrayCondition_ARRAY,
+				IsNegative: isNegative,
 			}, nil
 		default:
 			return nil, &UnexpectedTokenError{p.curToken}

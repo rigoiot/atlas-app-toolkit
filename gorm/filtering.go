@@ -338,6 +338,7 @@ func StringArrayConditionToGorm(ctx context.Context, c *query.StringArrayConditi
 	return fmt.Sprintf("(%s %s %s (%s))", dbName, neg, o, strings.TrimSuffix(placeholder, ", ")), values, assocToJoin, nil
 }
 
+// ArrayConditionToGorm 将数组包含条件转换为 GORM SQL，并处理负向条件。
 func ArrayConditionToGorm(ctx context.Context, c *query.ArrayCondition, obj interface{}, pb proto.Message) (string, []interface{}, map[string]struct{}, error) {
 	var assocToJoin map[string]struct{}
 	dbName, assoc, err := HandleFieldPath(ctx, c.FieldPath, obj)
@@ -350,7 +351,10 @@ func ArrayConditionToGorm(ctx context.Context, c *query.ArrayCondition, obj inte
 		assocToJoin[assoc] = struct{}{}
 	}
 	o := "@> ARRAY"
-	var neg string
+	neg := ""
+	if c.IsNegative {
+		neg = "NOT "
+	}
 
 	values := make([]interface{}, 0, len(c.Values))
 	placeholder := ""
@@ -364,7 +368,7 @@ func ArrayConditionToGorm(ctx context.Context, c *query.ArrayCondition, obj inte
 		values = append(values, str)
 	}
 
-	return fmt.Sprintf("(%s %s %s[%s])", dbName, neg, o, strings.TrimSuffix(placeholder, ", ")), values, assocToJoin, nil
+	return fmt.Sprintf("%s(%s %s[%s])", neg, dbName, o, strings.TrimSuffix(placeholder, ", ")), values, assocToJoin, nil
 }
 
 func JsonbConditionToGorm(ctx context.Context, c *query.JsonbCondition, obj interface{}, pb proto.Message) (string, []interface{}, map[string]struct{}, error) {

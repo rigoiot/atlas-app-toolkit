@@ -302,3 +302,12 @@ func TestJsonbFiltering(t *testing.T) {
 		assert.IsType(t, test.err, err)
 	}
 }
+
+func TestArrayConditionNotContains(t *testing.T) {
+	sql, args, assoc, err := FilterStringToGorm(context.Background(), "field1 @<> array['a', 'b']", &Entity{}, &EntityProto{})
+
+	assert.NoError(t, err)
+	assert.Equal(t, "NOT (entities.field1 @> ARRAY[?, ?])", sql)
+	assert.Equal(t, []interface{}{"a", "b"}, args)
+	assert.Nil(t, assoc)
+}
