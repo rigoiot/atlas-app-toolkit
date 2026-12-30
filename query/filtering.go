@@ -190,19 +190,41 @@ func (c *StringArrayCondition) Filter(obj interface{}) (bool, error) {
 	}
 }
 
+// Filter 根据数组包含或交集条件过滤对象。
 func (c *ArrayCondition) Filter(obj interface{}) (bool, error) {
 	fv := fieldByFieldPath(obj, c.FieldPath)
 	fv = dereferenceValue(fv)
-	if fv.Kind() != reflect.String {
-		return false, &TypeMismatchError{"string", c.FieldPath}
-	}
-	s := fv.String()
-	switch c.Type {
-	case ArrayCondition_ARRAY:
-		return negateIfNeeded(stringInSlice(s, c.Values), c.IsNegative), nil
-	default:
+	if c.Type != ArrayCondition_ARRAY && c.Type != ArrayCondition_OVERLAPS {
 		return false, &UnsupportedOperatorError{"[]string", c.Type.String()}
 	}
+
+	if fv.Kind() == reflect.String {
+		return negateIfNeeded(stringInSlice(fv.String(), c.Values), c.IsNegative), nil
+	}
+	if fv.Kind() != reflect.Slice && fv.Kind() != reflect.Array {
+		return false, &TypeMismatchError{"[]string", c.FieldPath}
+	}
+	if fv.Type().Elem().Kind() != reflect.String {
+		return false, &TypeMismatchError{"[]string", c.FieldPath}
+	}
+
+	values := make(map[string]struct{}, fv.Len())
+	for i := 0; i < fv.Len(); i++ {
+		values[fv.Index(i).String()] = struct{}{}
+	}
+	matched := c.Type == ArrayCondition_ARRAY
+	for _, value := range c.Values {
+		_, exists := values[value]
+		if c.Type == ArrayCondition_OVERLAPS && exists {
+			matched = true
+			break
+		}
+		if c.Type == ArrayCondition_ARRAY && !exists {
+			matched = false
+			break
+		}
+	}
+	return negateIfNeeded(matched, c.IsNegative), nil
 }
 
 func (c *JsonbCondition) Filter(obj interface{}) (bool, error) {
@@ -344,6 +366,11 @@ func (m *Filtering_NumberArrayCondition) Filter(obj interface{}) (bool, error) {
 	return m.NumberArrayCondition.Filter(obj)
 }
 
+// Filter 委托数组条件过滤对象。
+func (m *Filtering_ArrayCondition) Filter(obj interface{}) (bool, error) {
+	return m.ArrayCondition.Filter(obj)
+}
+
 func (m *LogicalOperator_LeftOperator) Filter(obj interface{}) (bool, error) {
 	return m.LeftOperator.Filter(obj)
 }
@@ -368,6 +395,11 @@ func (m *LogicalOperator_LeftNumberArrayCondition) Filter(obj interface{}) (bool
 	return m.LeftNumberArrayCondition.Filter(obj)
 }
 
+// Filter 委托左侧数组条件过滤对象。
+func (m *LogicalOperator_LeftArrayCondition) Filter(obj interface{}) (bool, error) {
+	return m.LeftArrayCondition.Filter(obj)
+}
+
 func (m *LogicalOperator_RightOperator) Filter(obj interface{}) (bool, error) {
 	return m.RightOperator.Filter(obj)
 }
@@ -390,6 +422,11 @@ func (m *LogicalOperator_RightStringArrayCondition) Filter(obj interface{}) (boo
 
 func (m *LogicalOperator_RightNumberArrayCondition) Filter(obj interface{}) (bool, error) {
 	return m.RightNumberArrayCondition.Filter(obj)
+}
+
+// Filter 委托右侧数组条件过滤对象。
+func (m *LogicalOperator_RightArrayCondition) Filter(obj interface{}) (bool, error) {
+	return m.RightArrayCondition.Filter(obj)
 }
 
 // SetRoot automatically wraps r into appropriate oneof structure and sets it to Root.

@@ -186,6 +186,16 @@ func (t NotArrayFuncToken) String() string {
 	return "@<> array"
 }
 
+// ArrayOverlapFuncToken 表示数组有交集操作符。
+type ArrayOverlapFuncToken struct {
+	TokenBase
+}
+
+// String 返回数组有交集操作符的文本表示。
+func (t ArrayOverlapFuncToken) String() string {
+	return "&& array"
+}
+
 // JsonbExportToken export jsonb field operator
 type JsonbExportToken struct {
 	TokenBase
@@ -468,6 +478,17 @@ func (lexer *filteringLexer) fieldOrReserved() (Token, error) {
 	}
 }
 
+// consumeArrayKeyword 消费数组操作符后的 array 关键字。
+func (lexer *filteringLexer) consumeArrayKeyword() bool {
+	for _, expected := range "array" {
+		if lexer.eof || unicode.ToLower(lexer.curChar) != expected {
+			return false
+		}
+		lexer.advance()
+	}
+	return true
+}
+
 // NextToken 返回表达式中的下一个词法 token。
 func (lexer *filteringLexer) NextToken() (Token, error) {
 	for !lexer.eof {
@@ -513,21 +534,8 @@ func (lexer *filteringLexer) NextToken() (Token, error) {
 					if unicode.IsSpace(lexer.curChar) {
 						lexer.advance()
 					}
-					if lexer.curChar == 'a' {
-						lexer.advance()
-						if lexer.curChar == 'r' {
-							lexer.advance()
-							if lexer.curChar == 'r' {
-								lexer.advance()
-								if lexer.curChar == 'a' {
-									lexer.advance()
-									if lexer.curChar == 'y' {
-										lexer.advance()
-										return NotArrayFuncToken{}, nil
-									}
-								}
-							}
-						}
+					if lexer.consumeArrayKeyword() {
+						return NotArrayFuncToken{}, nil
 					}
 				}
 				return nil, &UnexpectedSymbolError{lexer.curChar, lexer.pos}
@@ -537,21 +545,20 @@ func (lexer *filteringLexer) NextToken() (Token, error) {
 				if unicode.IsSpace(lexer.curChar) {
 					lexer.advance()
 				}
-				if lexer.curChar == 'a' {
+				if lexer.consumeArrayKeyword() {
+					return ArrayFuncToken{}, nil
+				}
+			}
+			return nil, &UnexpectedSymbolError{lexer.curChar, lexer.pos}
+		case lexer.curChar == '&':
+			lexer.advance()
+			if lexer.curChar == '&' {
+				lexer.advance()
+				if unicode.IsSpace(lexer.curChar) {
 					lexer.advance()
-					if lexer.curChar == 'r' {
-						lexer.advance()
-						if lexer.curChar == 'r' {
-							lexer.advance()
-							if lexer.curChar == 'a' {
-								lexer.advance()
-								if lexer.curChar == 'y' {
-									lexer.advance()
-									return ArrayFuncToken{}, nil
-								}
-							}
-						}
-					}
+				}
+				if lexer.consumeArrayKeyword() {
+					return ArrayOverlapFuncToken{}, nil
 				}
 			}
 			return nil, &UnexpectedSymbolError{lexer.curChar, lexer.pos}

@@ -230,3 +230,26 @@ func TestFilteringNegative(t *testing.T) {
 	}
 
 }
+
+// TestArrayConditionFilter 验证数组包含和交集的内存过滤行为。
+func TestArrayConditionFilter(t *testing.T) {
+	obj := &struct {
+		Tags []string `json:"tags"`
+	}{Tags: []string{"a", "c"}}
+
+	tests := []struct {
+		filter string
+		want   bool
+	}{
+		{filter: "tags && ARRAY['b', 'c']", want: true},
+		{filter: "tags && ARRAY['b']", want: false},
+		{filter: "tags @> ARRAY['a', 'c']", want: true},
+		{filter: "tags @> ARRAY['a', 'b']", want: false},
+		{filter: "not (tags && ARRAY['b'])", want: true},
+	}
+	for _, test := range tests {
+		got, err := Filter(obj, test.filter)
+		assert.NoError(t, err)
+		assert.Equal(t, test.want, got)
+	}
+}

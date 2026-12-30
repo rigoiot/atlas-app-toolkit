@@ -351,6 +351,9 @@ func ArrayConditionToGorm(ctx context.Context, c *query.ArrayCondition, obj inte
 		assocToJoin[assoc] = struct{}{}
 	}
 	o := "@> ARRAY"
+	if c.Type == query.ArrayCondition_OVERLAPS {
+		o = "&& ARRAY"
+	}
 	neg := ""
 	if c.IsNegative {
 		neg = "NOT "

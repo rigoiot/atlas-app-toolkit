@@ -547,3 +547,20 @@ func TestFilteringParserNotArrayCondition(t *testing.T) {
 		},
 	}, filtering)
 }
+
+// TestFilteringParserArrayOverlapCondition 验证数组交集条件的语法解析。
+func TestFilteringParserArrayOverlapCondition(t *testing.T) {
+	filtering, err := ParseFiltering("field && ARRAY['abc', 'def']")
+
+	assert.NoError(t, err)
+	assert.Equal(t, &Filtering{
+		Root: &Filtering_ArrayCondition{
+			&ArrayCondition{
+				FieldPath:  []string{"field"},
+				Values:     []string{"abc", "def"},
+				Type:       ArrayCondition_OVERLAPS,
+				IsNegative: false,
+			},
+		},
+	}, filtering)
+}

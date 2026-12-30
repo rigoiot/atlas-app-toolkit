@@ -175,6 +175,7 @@ message ArrayCondition {
     repeated string values = 2;
     enum Type {
         ARRAY = 0;
+        OVERLAPS = 1;
     }
     Type type = 3;
     bool is_negative = 4;

@@ -299,8 +299,12 @@ func (p *filteringParser) condition() (FilteringExpression, error) {
 		default:
 			return nil, &UnexpectedTokenError{p.curToken}
 		}
-	case ArrayFuncToken, NotArrayFuncToken:
+	case ArrayFuncToken, NotArrayFuncToken, ArrayOverlapFuncToken:
 		_, isNegative := p.curToken.(NotArrayFuncToken)
+		arrayType := ArrayCondition_ARRAY
+		if _, ok := p.curToken.(ArrayOverlapFuncToken); ok {
+			arrayType = ArrayCondition_OVERLAPS
+		}
 		if err := p.eatToken(); err != nil {
 			return nil, err
 		}
@@ -313,7 +317,7 @@ func (p *filteringParser) condition() (FilteringExpression, error) {
 			return &ArrayCondition{
 				FieldPath:  strings.Split(field.Value, "."),
 				Values:     token.Values,
-				Type:       ArrayCondition_ARRAY,
+				Type:       arrayType,
 				IsNegative: isNegative,
 			}, nil
 		default:

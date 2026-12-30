@@ -74,3 +74,20 @@ func TestFilteringLexerNegative(t *testing.T) {
 	}
 
 }
+
+// TestFilteringLexerArrayOverlap 验证数组交集操作符的词法分析。
+func TestFilteringLexerArrayOverlap(t *testing.T) {
+	lexer := NewFilteringLexer("field && ARRAY['value']")
+
+	tests := []Token{
+		FieldToken{Value: "field"},
+		ArrayOverlapFuncToken{},
+		StringArrayToken{Values: []string{"value"}},
+		EOFToken{},
+	}
+	for _, expected := range tests {
+		token, err := lexer.NextToken()
+		assert.NoError(t, err)
+		assert.Equal(t, expected, token)
+	}
+}

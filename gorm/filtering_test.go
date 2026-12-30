@@ -311,3 +311,13 @@ func TestArrayConditionNotContains(t *testing.T) {
 	assert.Equal(t, []interface{}{"a", "b"}, args)
 	assert.Nil(t, assoc)
 }
+
+// TestArrayConditionOverlaps 验证数组交集条件转换出的 PostgreSQL SQL。
+func TestArrayConditionOverlaps(t *testing.T) {
+	sql, args, assoc, err := FilterStringToGorm(context.Background(), "field1 && ARRAY['a', 'b']", &Entity{}, &EntityProto{})
+
+	assert.NoError(t, err)
+	assert.Equal(t, "(entities.field1 && ARRAY[?, ?])", sql)
+	assert.Equal(t, []interface{}{"a", "b"}, args)
+	assert.Nil(t, assoc)
+}
